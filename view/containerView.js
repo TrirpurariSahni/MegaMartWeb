@@ -9136,8 +9136,11 @@ export class ContainerView {
         if (countPill) countPill.textContent = `${count} Item${count === 1 ? '' : 's'}`;
 
         if (count === 0) {
-            if (grid) grid.style.display = 'none';
-            if (empty) empty.style.display = 'block';
+            if (grid) {
+                grid.innerHTML = '';
+                grid.style.display = 'none';
+            }
+            if (empty) empty.style.display = 'flex';
             if (moveAllBtn) moveAllBtn.style.display = 'none';
         } else {
             if (empty) empty.style.display = 'none';
@@ -9277,8 +9280,22 @@ export class ContainerView {
         }
 
         if (filteredOrders.length === 0) {
-            if (list) list.style.display = 'none';
-            if (empty) empty.style.display = 'block';
+            if (list) {
+                list.innerHTML = '';
+                list.style.display = 'none';
+            }
+            if (empty) {
+                const emptyTitle = empty.querySelector('h3');
+                const emptyDesc = empty.querySelector('p');
+                if (count > 0 && filter === 'delivered') {
+                    if (emptyTitle) emptyTitle.textContent = 'No Delivered Orders Yet';
+                    if (emptyDesc) emptyDesc.textContent = 'Your active order is currently out for 10-minute delivery!';
+                } else {
+                    if (emptyTitle) emptyTitle.textContent = 'No Orders Yet';
+                    if (emptyDesc) emptyDesc.textContent = "You haven't placed any grocery orders yet. Start adding items and enjoy lightning 10-minute delivery!";
+                }
+                empty.style.display = 'flex';
+            }
         } else {
             if (empty) empty.style.display = 'none';
             if (list) {
