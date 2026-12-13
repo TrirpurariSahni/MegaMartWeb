@@ -1,4 +1,5 @@
 const MEGAMART_PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23f8fafc%22/%3E%3Ctext x=%22100%22 y=%22110%22 font-size=%2218%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22%2394a3b8%22 text-anchor=%22middle%22%3EMegaMart%3C/text%3E%3C/svg%3E";
+if (typeof window !== 'undefined') window.MEGAMART_PLACEHOLDER = MEGAMART_PLACEHOLDER;
 import { Controller } from "../controller/controller";
 import { getProductVariants, getProductCoins } from "../model/model";
 import { supabase, cloudSignUp, cloudSignIn, cloudSignOut, createCloudOrder, getCloudOrders } from "../services/supabaseClient";
@@ -6,878 +7,1908 @@ import { MegaAiCopilot } from "../services/aiCopilotService";
 import { executeSemanticSearch } from "../services/semanticSearch";
 
 const SUB_MEGA_MENU_DATA = {
-    'Fashion & Apparel': {
+    "Fashion & Apparel": {
         "Men's Apparel": [
             {
-                title: "Ethnic Wear",
-                items: [
-                    { label: "Sherwani", query: "sherwani" },
-                    { label: "Dhotis", query: "dhoti" },
-                    { label: "Kurtas", query: "kurta" },
-                    { label: "Harem Pants", query: "harem" },
-                    { label: "Ethnic Bottom", query: "ethnic bottom" },
-                    { label: "All Ethnic Wear", query: "ethnic" }
+                "title": "Ethnic Wear",
+                "items": [
+                    {
+                        "label": "Sherwanis",
+                        "query": "sherwani"
+                    },
+                    {
+                        "label": "Festive Kurtas",
+                        "query": "kurta"
+                    },
+                    {
+                        "label": "Nehru & Modi Jackets",
+                        "query": "nehru|modi|waistcoat|tweed"
+                    },
+                    {
+                        "label": "Dhotis & Ethnic Bottoms",
+                        "query": "dhoti"
+                    },
+                    {
+                        "label": "All Men's Ethnic",
+                        "query": "sherwani|kurta|dhoti|nehru|waistcoat"
+                    }
                 ]
             },
             {
-                title: "Western Wear",
-                items: [
-                    { label: "Jeans", query: "jeans" },
-                    { label: "T-Shirts", query: "t-shirt" },
-                    { label: "Jackets", query: "jacket" },
-                    { label: "Sweatshirts", query: "sweatshirt" },
-                    { label: "Shrugs", query: "shrug" },
-                    { label: "Shorts", query: "shorts" },
-                    { label: "Cargo Pants", query: "cargo" },
-                    { label: "Co-ord Sets", query: "co-ord" },
-                    { label: "Topwear", query: "shirt" },
-                    { label: "Sweaters", query: "sweater" }
+                "title": "Western & Casual",
+                "items": [
+                    {
+                        "label": "Slim & Tapered Jeans",
+                        "query": "jeans"
+                    },
+                    {
+                        "label": "Casual Shirts",
+                        "query": "casual shirt|oxford|shirt"
+                    },
+                    {
+                        "label": "T-Shirts & Polos",
+                        "query": "t-shirt|polo|tee"
+                    },
+                    {
+                        "label": "Denim & Bomber Jackets",
+                        "query": "trucker|bomber"
+                    },
+                    {
+                        "label": "Hoodies & Sweatshirts",
+                        "query": "hoodie|sweatshirt"
+                    }
                 ]
             },
             {
-                title: "Mens Formal Wear",
-                items: [
-                    { label: "Shirts", query: "shirt" },
-                    { label: "Blazers", query: "blazer" },
-                    { label: "Waistcoats", query: "waistcoat" },
-                    { label: "Trousers", query: "trouser" },
-                    { label: "Suits", query: "suit" },
-                    { label: "Formal Shirts", query: "formal shirt" }
+                "title": "Formal Wear",
+                "items": [
+                    {
+                        "label": "Business & Formal Shirts",
+                        "query": "formal shirt|business shirt"
+                    },
+                    {
+                        "label": "Blazers & Suits",
+                        "query": "blazer|suit|tuxedo"
+                    },
+                    {
+                        "label": "Formal & Chino Trousers",
+                        "query": "trouser|chino"
+                    },
+                    {
+                        "label": "Wedding Tuxedos",
+                        "query": "tuxedo|bandhgala"
+                    }
                 ]
             },
             {
-                title: "Inner Wear",
-                items: [
-                    { label: "Vests", query: "vest" },
-                    { label: "Underwear", query: "underwear" },
-                    { label: "Lungis", query: "lungi" },
-                    { label: "Night Suits", query: "night suit" },
-                    { label: "Bandana", query: "bandana" },
-                    { label: "Thermals", query: "thermal" },
-                    { label: "Innerwear", query: "innerwear" },
-                    { label: "Boxers", query: "boxer" },
-                    { label: "Tights", query: "tights" },
-                    { label: "Bodyshaper", query: "bodyshaper" }
+                "title": "Activewear & Joggers",
+                "items": [
+                    {
+                        "label": "Track Pants & Joggers",
+                        "query": "track pant|jogger"
+                    },
+                    {
+                        "label": "Training & Performance Tees",
+                        "query": "training|aeroready|dri-fit"
+                    },
+                    {
+                        "label": "Workout Trackwear",
+                        "query": "workout|activewear"
+                    }
                 ]
             },
             {
-                title: "Loungewear & Activewear",
-                items: [
-                    { label: "Track Pant", query: "track pant" },
-                    { label: "Tracksuits", query: "tracksuit" },
-                    { label: "Swimming Costume", query: "swim" },
-                    { label: "Bathrobes", query: "bathrobe" },
-                    { label: "Winter Wear", query: "winter" },
-                    { label: "Gloves", query: "gloves" }
+                "title": "Top Men's Brands",
+                "items": [
+                    {
+                        "label": "Raymond",
+                        "brand": "Raymond"
+                    },
+                    {
+                        "label": "Manyavar",
+                        "brand": "Manyavar"
+                    },
+                    {
+                        "label": "Allen Solly",
+                        "brand": "Allen Solly"
+                    },
+                    {
+                        "label": "Peter England",
+                        "brand": "Peter England"
+                    },
+                    {
+                        "label": "Levi's",
+                        "brand": "Levi's"
+                    },
+                    {
+                        "label": "FabIndia",
+                        "brand": "FabIndia"
+                    },
+                    {
+                        "label": "Adidas",
+                        "brand": "Adidas"
+                    },
+                    {
+                        "label": "Puma",
+                        "brand": "Puma"
+                    }
                 ]
             }
         ],
         "Women's Ethnic": [
             {
-                title: "Kurtas & Suits",
-                items: [
-                    { label: "Kurtas & Kurtis", query: "kurta" },
-                    { label: "Anarkali Suits", query: "anarkali" },
-                    { label: "Straight Kurta Sets", query: "set" },
-                    { label: "Ethnic Tunics", query: "tunic" },
-                    { label: "Short Kurtis", query: "kurti" }
+                "title": "Kurtas & Suits",
+                "items": [
+                    {
+                        "label": "Anarkali Kurta Sets",
+                        "query": "anarkali"
+                    },
+                    {
+                        "label": "Straight Kurtas & Kurtis",
+                        "query": "straight|kurti|kurta"
+                    },
+                    {
+                        "label": "Churidar Suits",
+                        "query": "churidar"
+                    },
+                    {
+                        "label": "Pure Cotton Kurta Sets",
+                        "query": "cotton"
+                    }
                 ]
             },
             {
-                title: "Sarees & Silk Drapes",
-                items: [
-                    { label: "Pure Silk Sarees", query: "silk" },
-                    { label: "Georgette Sarees", query: "georgette" },
-                    { label: "Cotton Handloom", query: "cotton" },
-                    { label: "Banarasi Silk", query: "banarasi" },
-                    { label: "Chiffon Sarees", query: "chiffon" }
+                "title": "Sarees & Silk Drapes",
+                "items": [
+                    {
+                        "label": "Kanjivaram Silk Sarees",
+                        "query": "kanjivaram"
+                    },
+                    {
+                        "label": "Banarasi & Tussar Silk",
+                        "query": "banarasi|tussar"
+                    },
+                    {
+                        "label": "Chanderi Cotton Silk",
+                        "query": "chanderi"
+                    },
+                    {
+                        "label": "Georgette Party Sarees",
+                        "query": "georgette"
+                    }
                 ]
             },
             {
-                title: "Festive Occasion",
-                items: [
-                    { label: "Designer Lehenga Choli", query: "lehenga" },
-                    { label: "Festive Ethnic Gowns", query: "gown" },
-                    { label: "Sharara Sets", query: "sharara" },
-                    { label: "Festive Dupattas", query: "dupatta" }
+                "title": "Lehengas & Festive",
+                "items": [
+                    {
+                        "label": "Bridal & Velvet Lehengas",
+                        "query": "bridal|velvet"
+                    },
+                    {
+                        "label": "Festive Lehenga Cholis",
+                        "query": "lehenga"
+                    },
+                    {
+                        "label": "Crop Top Lehenga Sets",
+                        "query": "crop top"
+                    }
                 ]
             },
             {
-                title: "Ethnic Bottoms",
-                items: [
-                    { label: "Palazzos", query: "palazzo" },
-                    { label: "Ethnic Skirts", query: "skirt" },
-                    { label: "Leggings & Salwars", query: "salwar" },
-                    { label: "Cigarette Pants", query: "pants" }
+                "title": "Dresses & Bottoms",
+                "items": [
+                    {
+                        "label": "Bohemian Maxi Dresses",
+                        "query": "maxi"
+                    },
+                    {
+                        "label": "Flared Palazzo Pants",
+                        "query": "palazzo"
+                    },
+                    {
+                        "label": "Pure Silk Festive Edit",
+                        "query": "silk"
+                    }
                 ]
             },
             {
-                title: "Top Ethnic Brands",
-                items: [
-                    { label: "Biba", brand: "Biba" },
-                    { label: "Aurelia", brand: "Aurelia" },
-                    { label: "FabIndia", brand: "FabIndia" },
-                    { label: "Libas", brand: "Libas" },
-                    { label: "W for Woman", brand: "W for Woman" }
+                "title": "Top Women's Brands",
+                "items": [
+                    {
+                        "label": "Biba",
+                        "brand": "Biba"
+                    },
+                    {
+                        "label": "Libas",
+                        "brand": "Libas"
+                    },
+                    {
+                        "label": "Manyavar / Mohey",
+                        "brand": "Manyavar"
+                    },
+                    {
+                        "label": "FabIndia",
+                        "brand": "FabIndia"
+                    },
+                    {
+                        "label": "Aurelia",
+                        "brand": "Aurelia"
+                    },
+                    {
+                        "label": "W for Woman",
+                        "brand": "W for Woman"
+                    },
+                    {
+                        "label": "Global Desi",
+                        "brand": "Global Desi"
+                    }
                 ]
             }
         ],
         "Footwear & Shoes": [
             {
-                title: "Sports & Running",
-                items: [
-                    { label: "Running Shoes", query: "running" },
-                    { label: "Training & Gym Shoes", query: "gym" },
-                    { label: "Walking Shoes", query: "walking" },
-                    { label: "Turf Trainers", query: "sports" }
+                "title": "Sports & Running",
+                "items": [
+                    {
+                        "label": "Running Shoes",
+                        "query": "running"
+                    },
+                    {
+                        "label": "Walking & Court Sneakers",
+                        "query": "walking|court"
+                    },
+                    {
+                        "label": "Athletic Sports Shoes",
+                        "query": "athletic|sports"
+                    }
                 ]
             },
             {
-                title: "Casual Sneakers",
-                items: [
-                    { label: "Low-Top Sneakers", query: "sneaker" },
-                    { label: "Canvas Shoes", query: "canvas" },
-                    { label: "Slip-On Sneakers", query: "slip" },
-                    { label: "High-Top Streetwear", query: "high" }
+                "title": "Casual & Lifestyle",
+                "items": [
+                    {
+                        "label": "Classic & Everyday Sneakers",
+                        "query": "sneaker"
+                    },
+                    {
+                        "label": "Slip-On Comfort Clogs",
+                        "query": "clogs"
+                    },
+                    {
+                        "label": "Trekking & Outdoor Boots",
+                        "query": "boots"
+                    }
                 ]
             },
             {
-                title: "Daily & Clogs",
-                items: [
-                    { label: "Lightweight Clogs", query: "clog" },
-                    { label: "Daily Sliders", query: "slide" },
-                    { label: "Flip-Flops", query: "flip" },
-                    { label: "Comfort Sandals", query: "sandal" }
+                "title": "Kids & Girls Footwear",
+                "items": [
+                    {
+                        "label": "Boys Air Max Running",
+                        "brand": "Nike Kids"
+                    },
+                    {
+                        "label": "Girls Party Ballerinas",
+                        "query": "ballerina"
+                    }
                 ]
             },
             {
-                title: "Boots & Formal",
-                items: [
-                    { label: "Leather Ankle Boots", query: "boot" },
-                    { label: "Derby Formal Shoes", query: "derby" },
-                    { label: "Oxford Shoes", query: "oxford" },
-                    { label: "Loafers", query: "loafer" }
-                ]
-            },
-            {
-                title: "Top Brands",
-                items: [
-                    { label: "Nike", brand: "Nike" },
-                    { label: "Adidas", brand: "Adidas" },
-                    { label: "Puma", brand: "Puma" },
-                    { label: "Crocs", brand: "Crocs" },
-                    { label: "Red Tape", brand: "Red Tape" },
-                    { label: "Woodland", brand: "Woodland" }
+                "title": "Top Footwear Brands",
+                "items": [
+                    {
+                        "label": "Nike",
+                        "brand": "Nike"
+                    },
+                    {
+                        "label": "Adidas",
+                        "brand": "Adidas"
+                    },
+                    {
+                        "label": "Puma",
+                        "brand": "Puma"
+                    },
+                    {
+                        "label": "Crocs",
+                        "brand": "Crocs"
+                    },
+                    {
+                        "label": "Woodland",
+                        "brand": "Woodland"
+                    },
+                    {
+                        "label": "Red Tape",
+                        "brand": "Red Tape"
+                    },
+                    {
+                        "label": "Sparx",
+                        "brand": "Sparx"
+                    },
+                    {
+                        "label": "Campus",
+                        "brand": "Campus"
+                    }
                 ]
             }
         ],
         "Watches & Accessories": [
             {
-                title: "Chronograph & Analog",
-                items: [
-                    { label: "Chronograph Watches", query: "chronograph" },
-                    { label: "Stainless Steel Dial", query: "stainless" },
-                    { label: "Minimalist Watches", query: "watch" },
-                    { label: "Sport Watches", query: "sport" }
+                "title": "Watches",
+                "items": [
+                    {
+                        "label": "Chronograph Steel Watches",
+                        "query": "chronograph"
+                    },
+                    {
+                        "label": "Solar Powered Watches",
+                        "query": "solar"
+                    },
+                    {
+                        "label": "Vintage Digital Watches",
+                        "query": "digital"
+                    }
                 ]
             },
             {
-                title: "Smart Wearables",
-                items: [
-                    { label: "Bluetooth Calling Watches", query: "smart" },
-                    { label: "Fitness Trackers", query: "fitness" },
-                    { label: "AMOLED Watches", query: "amoled" }
+                "title": "Eyewear & Sunglasses",
+                "items": [
+                    {
+                        "label": "Polarized Sunglasses",
+                        "query": "polarized"
+                    },
+                    {
+                        "label": "Classic Aviators",
+                        "query": "aviator"
+                    },
+                    {
+                        "label": "Pilot & Square Frames",
+                        "query": "pilot|square"
+                    }
                 ]
             },
             {
-                title: "Sunglasses & Eyewear",
-                items: [
-                    { label: "Polarized Sunglasses", query: "sunglasses" },
-                    { label: "Classic Aviators", query: "aviator" },
-                    { label: "Wayfarer Frames", query: "wayfarer" },
-                    { label: "UV400 Protection", query: "uv" }
+                "title": "Top Watch & Eyewear Brands",
+                "items": [
+                    {
+                        "label": "Titan",
+                        "brand": "Titan"
+                    },
+                    {
+                        "label": "Casio",
+                        "brand": "Casio"
+                    },
+                    {
+                        "label": "Ray-Ban",
+                        "brand": "Ray-Ban"
+                    },
+                    {
+                        "label": "Fastrack",
+                        "brand": "Fastrack"
+                    },
+                    {
+                        "label": "Police",
+                        "brand": "Police"
+                    }
+                ]
+            }
+        ],
+        "Kids Apparel": [
+            {
+                "title": "Boys Clothing",
+                "items": [
+                    {
+                        "label": "Graphic Cotton T-Shirts",
+                        "query": "t-shirt"
+                    },
+                    {
+                        "label": "Stretch Denim Jeans",
+                        "query": "jeans"
+                    },
+                    {
+                        "label": "Cargo Joggers",
+                        "query": "cargo|jogger"
+                    },
+                    {
+                        "label": "Festive Kurta Sets",
+                        "query": "kurta"
+                    },
+                    {
+                        "label": "Fleece Winter Hoodies",
+                        "query": "hoodie"
+                    }
                 ]
             },
             {
-                title: "Leather Essentials",
-                items: [
-                    { label: "Pure Leather Belts", query: "belt" },
-                    { label: "Bifold Wallets", query: "wallet" },
-                    { label: "Slim Cardholders", query: "card" }
+                "title": "Top Boys Brands",
+                "items": [
+                    {
+                        "label": "U.S. Polo Assn. Kids",
+                        "brand": "U.S. Polo Assn. Kids"
+                    },
+                    {
+                        "label": "Allen Solly Junior",
+                        "brand": "Allen Solly Junior"
+                    },
+                    {
+                        "label": "Puma Kids",
+                        "brand": "Puma Kids"
+                    },
+                    {
+                        "label": "Manyavar Kids",
+                        "brand": "Manyavar Kids"
+                    },
+                    {
+                        "label": "H&M Kids",
+                        "brand": "H&M Kids"
+                    }
+                ]
+            }
+        ],
+        "Girls Apparel": [
+            {
+                "title": "Girls Clothing",
+                "items": [
+                    {
+                        "label": "Party & Chiffon Frocks",
+                        "query": "frock|chiffon"
+                    },
+                    {
+                        "label": "Festive Lehenga Cholis",
+                        "query": "lehenga"
+                    },
+                    {
+                        "label": "Fit & Flare Skater Dresses",
+                        "query": "skater|dress"
+                    },
+                    {
+                        "label": "Festive Kurta Sets",
+                        "query": "kurta"
+                    },
+                    {
+                        "label": "Denim Dungaree Dresses",
+                        "query": "dungaree"
+                    }
                 ]
             },
             {
-                title: "Top Brands",
-                items: [
-                    { label: "Casio", brand: "Casio" },
-                    { label: "Titan", brand: "Titan" },
-                    { label: "Fastrack", brand: "Fastrack" },
-                    { label: "Ray-Ban", brand: "Ray-Ban" },
-                    { label: "Police", brand: "Police" }
+                "title": "Top Girls Brands",
+                "items": [
+                    {
+                        "label": "H&M Girls",
+                        "brand": "H&M Girls"
+                    },
+                    {
+                        "label": "Biba Girls",
+                        "brand": "Biba Girls"
+                    },
+                    {
+                        "label": "Mango Kids",
+                        "brand": "Mango Kids"
+                    },
+                    {
+                        "label": "Aurelia Junior",
+                        "brand": "Aurelia Junior"
+                    },
+                    {
+                        "label": "Levi's Kids",
+                        "brand": "Levi's Kids"
+                    }
                 ]
             }
         ]
     },
-    'Electronics & Gadgets': {
+    "Electronics & Gadgets": {
         "Smartphones": [
             {
-                title: "Flagship 5G",
-                items: [
-                    { label: "Apple iPhone 15 Pro", brand: "Apple" },
-                    { label: "Samsung Galaxy S24 Ultra", brand: "Samsung" },
-                    { label: "Google Pixel 8 AI", brand: "Google" },
-                    { label: "OnePlus 12 5G", brand: "OnePlus" }
+                "title": "5G Flagships & Performance",
+                "items": [
+                    {
+                        "label": "All 5G Smartphones",
+                        "query": "5g"
+                    },
+                    {
+                        "label": "Snapdragon 8 Gen 3",
+                        "query": "snapdragon"
+                    },
+                    {
+                        "label": "512GB Mega Storage",
+                        "query": "512gb"
+                    },
+                    {
+                        "label": "Apple iPhone 15 Series",
+                        "brand": "Apple"
+                    }
                 ]
             },
             {
-                title: "Performance & Gaming",
-                items: [
-                    { label: "iQOO 12 5G", brand: "iQOO" },
-                    { label: "Xiaomi 14 Leica", brand: "Xiaomi" },
-                    { label: "Snapdragon 8 Gen 3", query: "snapdragon" },
-                    { label: "120Hz AMOLED Phones", query: "amoled" }
+                "title": "Camera & Fast Charging",
+                "items": [
+                    {
+                        "label": "Leica & Zeiss Optics",
+                        "query": "leica|zeiss"
+                    },
+                    {
+                        "label": "Google AI Camera",
+                        "query": "ai camera"
+                    },
+                    {
+                        "label": "125W Fast Charging",
+                        "query": "125w"
+                    },
+                    {
+                        "label": "Glyph Interface Design",
+                        "query": "glyph"
+                    }
                 ]
             },
             {
-                title: "Camera & Optics",
-                items: [
-                    { label: "200MP Ultra Vision", query: "camera" },
-                    { label: "Periscope Zoom", query: "zoom" },
-                    { label: "4K HDR Video", query: "video" }
-                ]
-            },
-            {
-                title: "Battery & Fast Charge",
-                items: [
-                    { label: "5000mAh+ Battery", query: "5000" },
-                    { label: "120W HyperCharge", query: "charge" },
-                    { label: "Wireless Qi Charging", query: "wireless" }
-                ]
-            },
-            {
-                title: "Top Phone Brands",
-                items: [
-                    { label: "Apple", brand: "Apple" },
-                    { label: "Samsung", brand: "Samsung" },
-                    { label: "Google", brand: "Google" },
-                    { label: "OnePlus", brand: "OnePlus" },
-                    { label: "Xiaomi", brand: "Xiaomi" }
+                "title": "Top Smartphone Brands",
+                "items": [
+                    {
+                        "label": "Apple",
+                        "brand": "Apple"
+                    },
+                    {
+                        "label": "Samsung",
+                        "brand": "Samsung"
+                    },
+                    {
+                        "label": "OnePlus",
+                        "brand": "OnePlus"
+                    },
+                    {
+                        "label": "Xiaomi",
+                        "brand": "Xiaomi"
+                    },
+                    {
+                        "label": "Vivo",
+                        "brand": "Vivo"
+                    },
+                    {
+                        "label": "Google",
+                        "brand": "Google"
+                    },
+                    {
+                        "label": "Nothing",
+                        "brand": "Nothing"
+                    },
+                    {
+                        "label": "iQOO",
+                        "brand": "iQOO"
+                    },
+                    {
+                        "label": "Motorola",
+                        "brand": "Motorola"
+                    },
+                    {
+                        "label": "Realme",
+                        "brand": "Realme"
+                    }
                 ]
             }
         ],
         "TWS & Audio": [
             {
-                title: "Active Noise Cancelling",
-                items: [
-                    { label: "Flagship ANC Earbuds", query: "anc" },
-                    { label: "Sony High-Res ANC", brand: "Sony" },
-                    { label: "Dual Mic Clear Call", query: "mic" }
+                "title": "ANC & Wireless Earbuds",
+                "items": [
+                    {
+                        "label": "50dB Hybrid ANC Buds",
+                        "query": "hybrid|50db|anc"
+                    },
+                    {
+                        "label": "AirPods Pro USB-C",
+                        "query": "airpods|magsafe"
+                    },
+                    {
+                        "label": "Sony XM5 ANC Earbuds",
+                        "brand": "Sony"
+                    },
+                    {
+                        "label": "Hi-Res LDAC Audio",
+                        "query": "ldac"
+                    }
                 ]
             },
             {
-                title: "True Wireless Earbuds",
-                items: [
-                    { label: "40H+ Playtime TWS", query: "earbuds" },
-                    { label: "Gaming Low Latency", query: "gaming" },
-                    { label: "Touch Control Buds", query: "touch" }
+                "title": "Battery & Sound Tech",
+                "items": [
+                    {
+                        "label": "100H–120H Marathon Battery",
+                        "query": "100h|120h"
+                    },
+                    {
+                        "label": "ENx / Quad Mic Calls",
+                        "query": "enx|enc"
+                    },
+                    {
+                        "label": "Pure Bass & Bionic Sound",
+                        "query": "bass|sound"
+                    }
                 ]
             },
             {
-                title: "Over-Ear Headphones",
-                items: [
-                    { label: "Studio Monitoring", query: "headphone" },
-                    { label: "Deep Bass Boost", query: "bass" },
-                    { label: "Wireless Foldable", query: "wireless" }
-                ]
-            },
-            {
-                title: "Neckbands & Sports",
-                items: [
-                    { label: "Magnetic Fast Charge", query: "neckband" },
-                    { label: "Water Resistant IPX5", query: "ipx" }
-                ]
-            },
-            {
-                title: "Top Audio Brands",
-                items: [
-                    { label: "Sony", brand: "Sony" },
-                    { label: "boAt", brand: "boAt" },
-                    { label: "JBL", brand: "JBL" },
-                    { label: "Boult", brand: "Boult" },
-                    { label: "Noise", brand: "Noise" }
+                "title": "Top Audio Brands",
+                "items": [
+                    {
+                        "label": "Apple",
+                        "brand": "Apple"
+                    },
+                    {
+                        "label": "Sony",
+                        "brand": "Sony"
+                    },
+                    {
+                        "label": "OnePlus",
+                        "brand": "OnePlus"
+                    },
+                    {
+                        "label": "boAt",
+                        "brand": "boAt"
+                    },
+                    {
+                        "label": "JBL",
+                        "brand": "JBL"
+                    },
+                    {
+                        "label": "Noise",
+                        "brand": "Noise"
+                    },
+                    {
+                        "label": "Realme",
+                        "brand": "Realme"
+                    },
+                    {
+                        "label": "Boult",
+                        "brand": "Boult"
+                    }
                 ]
             }
         ],
         "Smartwatches": [
             {
-                title: "AMOLED Calling",
-                items: [
-                    { label: "Ultra AMOLED Displays", query: "amoled" },
-                    { label: "Bluetooth Calling", query: "calling" },
-                    { label: "Rotating Digital Crown", query: "crown" }
+                "title": "Displays & Calling",
+                "items": [
+                    {
+                        "label": "AMOLED Display Watches",
+                        "query": "amoled"
+                    },
+                    {
+                        "label": "Bluetooth Calling Watches",
+                        "query": "calling|bt"
+                    },
+                    {
+                        "label": "Round Luxury Dial",
+                        "query": "round|stainless steel"
+                    },
+                    {
+                        "label": "Curved Display Design",
+                        "query": "curved"
+                    }
                 ]
             },
             {
-                title: "Luxury Straps",
-                items: [
-                    { label: "Stainless Steel Mesh", query: "stainless" },
-                    { label: "Magnetic Milanese", query: "magnetic" },
-                    { label: "Genuine Leather", query: "leather" }
+                "title": "GPS & Battery Life",
+                "items": [
+                    {
+                        "label": "Dual-Band GPS & Ultra 2",
+                        "query": "gps"
+                    },
+                    {
+                        "label": "10 to 14-Day Battery",
+                        "query": "10-day|14-day"
+                    },
+                    {
+                        "label": "Sapphire & Titanium Builds",
+                        "query": "sapphire|titanium"
+                    }
                 ]
             },
             {
-                title: "Health & Sports",
-                items: [
-                    { label: "SpO2 & Heart Rate", query: "heart" },
-                    { label: "Sleep & Stress Tracking", query: "sleep" },
-                    { label: "100+ Sports Modes", query: "sports" }
-                ]
-            },
-            {
-                title: "Top Watch Brands",
-                items: [
-                    { label: "Fire-Boltt", brand: "Fire-Boltt" },
-                    { label: "Noise", brand: "Noise" },
-                    { label: "Amazfit", brand: "Amazfit" },
-                    { label: "Fastrack", brand: "Fastrack" }
+                "title": "Top Smartwatch Brands",
+                "items": [
+                    {
+                        "label": "Apple",
+                        "brand": "Apple"
+                    },
+                    {
+                        "label": "Samsung",
+                        "brand": "Samsung"
+                    },
+                    {
+                        "label": "Amazfit",
+                        "brand": "Amazfit"
+                    },
+                    {
+                        "label": "Noise",
+                        "brand": "Noise"
+                    },
+                    {
+                        "label": "Fire-Boltt",
+                        "brand": "Fire-Boltt"
+                    },
+                    {
+                        "label": "boAt",
+                        "brand": "boAt"
+                    },
+                    {
+                        "label": "Titan",
+                        "brand": "Titan"
+                    },
+                    {
+                        "label": "Fastrack",
+                        "brand": "Fastrack"
+                    }
                 ]
             }
         ],
         "Power & Chargers": [
             {
-                title: "High Capacity Banks",
-                items: [
-                    { label: "20,000mAh Power Banks", query: "20000" },
-                    { label: "10,000mAh Slim Pocket", query: "10000" },
-                    { label: "65W Laptop Banks", query: "65w" }
+                "title": "Adapters & Wall Chargers",
+                "items": [
+                    {
+                        "label": "65W–80W GaN & SuperVOOC",
+                        "query": "65w|67w|80w"
+                    },
+                    {
+                        "label": "20W–45W Fast Wall Chargers",
+                        "query": "20w|25w|30w|33w|45w"
+                    },
+                    {
+                        "label": "Type-C Combo Chargers",
+                        "query": "cable|adapter"
+                    }
                 ]
             },
             {
-                title: "GaN Fast Adaptors",
-                items: [
-                    { label: "65W GaN Multi-Port", query: "gan" },
-                    { label: "33W Fast Charger", query: "33w" },
-                    { label: "Dual Type-C Adaptors", query: "dual" }
+                "title": "Power Banks",
+                "items": [
+                    {
+                        "label": "20000mAh+ Mega Power Banks",
+                        "query": "20000mah|24000mah"
+                    },
+                    {
+                        "label": "10000mAh Slim Pocket Banks",
+                        "query": "10000mah"
+                    },
+                    {
+                        "label": "MagSafe Wireless Power Banks",
+                        "query": "magsafe"
+                    }
                 ]
             },
             {
-                title: "Braided Cables",
-                items: [
-                    { label: "100W Type-C to C", query: "type-c" },
-                    { label: "Braided Lightning", query: "lightning" },
-                    { label: "3-in-1 Universal Cable", query: "universal" }
-                ]
-            },
-            {
-                title: "Top Power Brands",
-                items: [
-                    { label: "Anker", brand: "Anker" },
-                    { label: "Ambrane", brand: "Ambrane" },
-                    { label: "URBN", brand: "URBN" },
-                    { label: "Spigen", brand: "Spigen" }
+                "title": "Top Power Brands",
+                "items": [
+                    {
+                        "label": "Apple",
+                        "brand": "Apple"
+                    },
+                    {
+                        "label": "Samsung",
+                        "brand": "Samsung"
+                    },
+                    {
+                        "label": "Anker",
+                        "brand": "Anker"
+                    },
+                    {
+                        "label": "Xiaomi",
+                        "brand": "Xiaomi"
+                    },
+                    {
+                        "label": "Ambrane",
+                        "brand": "Ambrane"
+                    },
+                    {
+                        "label": "boAt",
+                        "brand": "boAt"
+                    },
+                    {
+                        "label": "OnePlus",
+                        "brand": "OnePlus"
+                    },
+                    {
+                        "label": "Realme",
+                        "brand": "Realme"
+                    },
+                    {
+                        "label": "URBN",
+                        "brand": "URBN"
+                    }
                 ]
             }
         ],
         "Speakers": [
             {
-                title: "Portable Bluetooth",
-                items: [
-                    { label: "IPX7 Waterproof", query: "waterproof" },
-                    { label: "20H Battery Outdoor", query: "portable" },
-                    { label: "Clip-On Travel", query: "clip" }
+                "title": "Portable & Waterproof",
+                "items": [
+                    {
+                        "label": "IP67 / IPX7 Waterproof",
+                        "query": "ip67|ipx7|waterproof|water"
+                    },
+                    {
+                        "label": "Ultra-Portable & Pocket",
+                        "query": "portable|compact"
+                    }
                 ]
             },
             {
-                title: "Home Soundbars",
-                items: [
-                    { label: "Dolby Soundbars", query: "soundbar" },
-                    { label: "Deep Bass Subwoofer", query: "subwoofer" },
-                    { label: "TV Optical Sound", query: "optical" }
+                "title": "Party & Signature Sound",
+                "items": [
+                    {
+                        "label": "360 Audio & RGB Party",
+                        "query": "party|rgb|360"
+                    },
+                    {
+                        "label": "Extra Bass & 30+ Hour Play",
+                        "query": "bass|30+"
+                    }
                 ]
             },
             {
-                title: "Top Speaker Brands",
-                items: [
-                    { label: "JBL", brand: "JBL" },
-                    { label: "Marshall", brand: "Marshall" },
-                    { label: "Sony", brand: "Sony" },
-                    { label: "boAt", brand: "boAt" }
+                "title": "Top Speaker Brands",
+                "items": [
+                    {
+                        "label": "JBL",
+                        "brand": "JBL"
+                    },
+                    {
+                        "label": "boAt",
+                        "brand": "boAt"
+                    },
+                    {
+                        "label": "Sony",
+                        "brand": "Sony"
+                    },
+                    {
+                        "label": "Marshall",
+                        "brand": "Marshall"
+                    }
                 ]
             }
         ],
         "Tech Accessories": [
             {
-                title: "Laptop Stands & Hubs",
-                items: [
-                    { label: "Aluminum Laptop Stand", query: "stand" },
-                    { label: "USB-C Multi Hubs", query: "hub" },
-                    { label: "Cooling Pads", query: "cooling" }
+                "title": "Cables & Car Mounts",
+                "items": [
+                    {
+                        "label": "65W Type-C & Lightning",
+                        "query": "cable|lightning"
+                    },
+                    {
+                        "label": "MagSafe Car Charger Mounts",
+                        "query": "car|mount"
+                    }
                 ]
             },
             {
-                title: "Gaming & Productivity",
-                items: [
-                    { label: "RGB Mechanical Keyboard", query: "keyboard" },
-                    { label: "Wireless Precision Mouse", query: "mouse" },
-                    { label: "Extended Desk Mats", query: "mat" }
+                "title": "Desk, Laptop & Peripherals",
+                "items": [
+                    {
+                        "label": "Wireless Keyboard & Mouse",
+                        "query": "keyboard|mouse"
+                    },
+                    {
+                        "label": "15.6\" Shockproof Laptop Sleeve",
+                        "query": "sleeve|laptop"
+                    },
+                    {
+                        "label": "Aluminum Mobile/Tablet Stands",
+                        "query": "stand|holder"
+                    }
                 ]
             },
             {
-                title: "Phone Protection",
-                items: [
-                    { label: "Shockproof Armor Cases", query: "case" },
-                    { label: "9H Tempered Glass", query: "glass" },
-                    { label: "Camera Protectors", query: "lens" }
+                "title": "Top Accessory Brands",
+                "items": [
+                    {
+                        "label": "Anker",
+                        "brand": "Anker"
+                    },
+                    {
+                        "label": "Spigen",
+                        "brand": "Spigen"
+                    },
+                    {
+                        "label": "Logitech",
+                        "brand": "Logitech"
+                    },
+                    {
+                        "label": "Razer",
+                        "brand": "Razer"
+                    },
+                    {
+                        "label": "HP",
+                        "brand": "HP"
+                    },
+                    {
+                        "label": "Portronics",
+                        "brand": "Portronics"
+                    },
+                    {
+                        "label": "boAt",
+                        "brand": "boAt"
+                    }
                 ]
             }
         ]
     },
-    'Home & Kitchen': {
+    "Home & Kitchen": {
         "Appliances": [
             {
-                title: "Smart Cooking",
-                items: [
-                    { label: "Digital Air Fryers 5L+", query: "air fryer" },
-                    { label: "Convection OTG Ovens", query: "otg" },
-                    { label: "Induction Cooktops 2000W", query: "induction" }
+                "title": "Smart Cooking & Prep",
+                "items": [
+                    {
+                        "label": "Digital Air Fryers",
+                        "query": "air fryer"
+                    },
+                    {
+                        "label": "750W Mixer Grinders",
+                        "query": "mixer"
+                    },
+                    {
+                        "label": "1600W Induction Cooktops",
+                        "query": "induction"
+                    },
+                    {
+                        "label": "20L Microwave Ovens",
+                        "query": "microwave"
+                    }
                 ]
             },
             {
-                title: "Grinders & Blenders",
-                items: [
-                    { label: "750W Heavy Mixers", query: "mixer" },
-                    { label: "Nutri-Blenders", query: "blender" },
-                    { label: "Cold Press Juicers", query: "juicer" }
+                "title": "Water, Tea & Utility",
+                "items": [
+                    {
+                        "label": "Electric Kettles",
+                        "query": "kettle"
+                    },
+                    {
+                        "label": "RO + UV Water Purifiers",
+                        "query": "purifier"
+                    },
+                    {
+                        "label": "Instant Water Geysers",
+                        "query": "water heater|geyser"
+                    },
+                    {
+                        "label": "Steam Irons",
+                        "query": "iron"
+                    }
                 ]
             },
             {
-                title: "Kettles & Breakfast",
-                items: [
-                    { label: "Stainless Auto Kettles", query: "kettle" },
-                    { label: "Pop-Up Toasters", query: "toaster" },
-                    { label: "Egg Boilers", query: "egg boiler" }
-                ]
-            },
-            {
-                title: "Top Brands",
-                items: [
-                    { label: "Philips", brand: "Philips" },
-                    { label: "Bajaj", brand: "Bajaj" },
-                    { label: "Morphy Richards", brand: "Morphy Richards" },
-                    { label: "Kent", brand: "Kent" }
+                "title": "Top Appliance Brands",
+                "items": [
+                    {
+                        "label": "Prestige",
+                        "brand": "Prestige"
+                    },
+                    {
+                        "label": "Philips",
+                        "brand": "Philips"
+                    },
+                    {
+                        "label": "Pigeon",
+                        "brand": "Pigeon"
+                    },
+                    {
+                        "label": "Bajaj",
+                        "brand": "Bajaj"
+                    },
+                    {
+                        "label": "Morphy Richards",
+                        "brand": "Morphy Richards"
+                    },
+                    {
+                        "label": "Kent",
+                        "brand": "Kent"
+                    }
                 ]
             }
         ],
         "Cookware": [
             {
-                title: "Triply Stainless Steel",
-                items: [
-                    { label: "Triply Heavy Base Kadai", query: "kadai" },
-                    { label: "Triply Saucepan", query: "saucepan" },
-                    { label: "Triply Deep Frypans", query: "frypan" }
+                "title": "Triply & Non-Stick",
+                "items": [
+                    {
+                        "label": "Triply Stainless Steel Kadai",
+                        "query": "kadai"
+                    },
+                    {
+                        "label": "Induction Saucepans & Fry Pans",
+                        "query": "saucepan|fry pan"
+                    },
+                    {
+                        "label": "Granite Dosa Tawas",
+                        "query": "tawa"
+                    },
+                    {
+                        "label": "Stainless Pressure Cookers",
+                        "query": "cooker"
+                    },
+                    {
+                        "label": "3-Piece Cookware Sets",
+                        "query": "cookware"
+                    }
                 ]
             },
             {
-                title: "Granite Non-Stick",
-                items: [
-                    { label: "5-Layer Dosa Tawa", query: "tawa" },
-                    { label: "Deep Fry Pans", query: "pan" },
-                    { label: "Grill Pans", query: "grill" }
-                ]
-            },
-            {
-                title: "Pressure Cookers",
-                items: [
-                    { label: "Hard Anodized Cookers", query: "cooker" },
-                    { label: "Stainless Steel Handi", query: "handi" }
-                ]
-            },
-            {
-                title: "Top Cookware Brands",
-                items: [
-                    { label: "Prestige", brand: "Prestige" },
-                    { label: "Hawkins", brand: "Hawkins" },
-                    { label: "Vinod", brand: "Vinod" },
-                    { label: "Wonderchef", brand: "Wonderchef" }
+                "title": "Top Cookware Brands",
+                "items": [
+                    {
+                        "label": "Hawkins",
+                        "brand": "Hawkins"
+                    },
+                    {
+                        "label": "Prestige",
+                        "brand": "Prestige"
+                    },
+                    {
+                        "label": "Wonderchef",
+                        "brand": "Wonderchef"
+                    },
+                    {
+                        "label": "Vinod",
+                        "brand": "Vinod"
+                    },
+                    {
+                        "label": "Pigeon",
+                        "brand": "Pigeon"
+                    },
+                    {
+                        "label": "Butterfly",
+                        "brand": "Butterfly"
+                    }
                 ]
             }
         ],
         "Storage & Flasks": [
             {
-                title: "Airtight Glass Jars",
-                items: [
-                    { label: "Borosilicate Spice Jars", query: "glass" },
-                    { label: "Bamboo Lid Containers", query: "container" },
-                    { label: "Oil Pourer Bottles", query: "pourer" }
+                "title": "Lunch Boxes & Storage",
+                "items": [
+                    {
+                        "label": "Insulated Glass Lunch Boxes",
+                        "query": "glass"
+                    },
+                    {
+                        "label": "Microwave Safe Lunch Boxes",
+                        "query": "lunch box"
+                    },
+                    {
+                        "label": "18-Piece Modular Containers",
+                        "query": "container"
+                    }
                 ]
             },
             {
-                title: "Steel Flasks",
-                items: [
-                    { label: "24H Hot & Cold Bottles", query: "flask" },
-                    { label: "Insulated Sippers", query: "bottle" },
-                    { label: "Gym Shakers", query: "shaker" }
+                "title": "Flasks & Bottles",
+                "items": [
+                    {
+                        "label": "Thermosteel Vacuum Flasks",
+                        "query": "flask"
+                    },
+                    {
+                        "label": "Flip Top Water Bottles",
+                        "query": "water bottle"
+                    }
                 ]
             },
             {
-                title: "Top Storage Brands",
-                items: [
-                    { label: "Milton", brand: "Milton" },
-                    { label: "Cello", brand: "Cello" },
-                    { label: "Borosil", brand: "Borosil" },
-                    { label: "Tupperware", brand: "Tupperware" }
+                "title": "Top Storage Brands",
+                "items": [
+                    {
+                        "label": "Milton",
+                        "brand": "Milton"
+                    },
+                    {
+                        "label": "Cello",
+                        "brand": "Cello"
+                    },
+                    {
+                        "label": "Tupperware",
+                        "brand": "Tupperware"
+                    },
+                    {
+                        "label": "Borosil",
+                        "brand": "Borosil"
+                    },
+                    {
+                        "label": "Signoraware",
+                        "brand": "Signoraware"
+                    }
                 ]
             }
         ],
         "Furnishing & Decor": [
             {
-                title: "Bedding & Comfort",
-                items: [
-                    { label: "100% Cotton Bedsheets", query: "bedsheet" },
-                    { label: "Fitted Bed Sheets", query: "fitted" },
-                    { label: "Reversible Comforters", query: "comforter" }
+                "title": "Bedroom & Bath",
+                "items": [
+                    {
+                        "label": "100% Pure Cotton Bedsheets",
+                        "query": "bedsheet"
+                    },
+                    {
+                        "label": "Egyptian Cotton Bath Towels",
+                        "query": "towel"
+                    },
+                    {
+                        "label": "Memory Foam Pillows",
+                        "query": "pillow"
+                    }
                 ]
             },
             {
-                title: "Pillows & Cushions",
-                items: [
-                    { label: "Memory Foam Ortho Pillows", query: "pillow" },
-                    { label: "Microfiber Sleeping Pillows", query: "microfiber" },
-                    { label: "Velvet Cushions", query: "cushion" }
+                "title": "Lighting & Organization",
+                "items": [
+                    {
+                        "label": "Rechargeable LED Study Lamps",
+                        "query": "lamp"
+                    },
+                    {
+                        "label": "4-Tier Collapsible Shoe Racks",
+                        "query": "shoe rack"
+                    }
                 ]
             },
             {
-                title: "Bath Linen",
-                items: [
-                    { label: "600 GSM Cotton Towels", query: "towel" },
-                    { label: "Anti-Skid Memory Foam Mats", query: "mat" }
-                ]
-            },
-            {
-                title: "Top Brands",
-                items: [
-                    { label: "Spaces", brand: "Spaces" },
-                    { label: "Solimo", brand: "Solimo" },
-                    { label: "Wakefit", brand: "Wakefit" }
+                "title": "Top Home Brands",
+                "items": [
+                    {
+                        "label": "Solimo",
+                        "brand": "Solimo"
+                    },
+                    {
+                        "label": "Spaces",
+                        "brand": "Spaces"
+                    },
+                    {
+                        "label": "Wakefit",
+                        "brand": "Wakefit"
+                    },
+                    {
+                        "label": "Philips",
+                        "brand": "Philips"
+                    },
+                    {
+                        "label": "Kuber",
+                        "brand": "Kuber"
+                    }
                 ]
             }
         ]
     },
-    'Beauty & Personal Care': {
+    "Beauty & Personal Care": {
         "Grooming Tools": [
             {
-                title: "Beard Trimmers",
-                items: [
-                    { label: "Cordless 90 Min Run-time", query: "trimmer" },
-                    { label: "Titanium Blades", query: "titanium" },
-                    { label: "Precision 0.5mm Dial", query: "precision" }
+                "title": "Men's Shaving & Beard",
+                "items": [
+                    {
+                        "label": "Cordless Beard Trimmers",
+                        "query": "trimmer"
+                    },
+                    {
+                        "label": "Luxury Razors & Shaving Kits",
+                        "query": "razor|shaving"
+                    }
                 ]
             },
             {
-                title: "Hair Styling",
-                items: [
-                    { label: "Salon Hair Dryers 2000W", query: "dryer" },
-                    { label: "Ceramic Straighteners", query: "straightener" },
-                    { label: "Curling Wands", query: "curler" }
+                "title": "Hair Styling",
+                "items": [
+                    {
+                        "label": "Professional Hair Dryers",
+                        "query": "dryer"
+                    }
                 ]
             },
             {
-                title: "Top Grooming Brands",
-                items: [
-                    { label: "Philips", brand: "Philips" },
-                    { label: "Vega", brand: "Vega" },
-                    { label: "Syska", brand: "Syska" },
-                    { label: "Beardo", brand: "Beardo" }
+                "title": "Top Grooming Brands",
+                "items": [
+                    {
+                        "label": "Philips",
+                        "brand": "Philips"
+                    },
+                    {
+                        "label": "Bombay Shaving Co",
+                        "brand": "Bombay Shaving Co"
+                    },
+                    {
+                        "label": "Gillette",
+                        "brand": "Gillette"
+                    },
+                    {
+                        "label": "Syska",
+                        "brand": "Syska"
+                    },
+                    {
+                        "label": "Vega",
+                        "brand": "Vega"
+                    }
                 ]
             }
         ],
         "Skincare": [
             {
-                title: "Cleansers & Facewash",
-                items: [
-                    { label: "Charcoal Deep Impact", query: "charcoal" },
-                    { label: "Gentle Skin Cleansers", query: "cleanser" },
-                    { label: "Foaming Face Wash", query: "face wash" }
+                "title": "Cleansers, Serums & Protection",
+                "items": [
+                    {
+                        "label": "Face Wash & Gentle Cleansers",
+                        "query": "cleanser|face wash"
+                    },
+                    {
+                        "label": "Body Lotion & Gel Moisturizers",
+                        "query": "lotion|moisturizer"
+                    },
+                    {
+                        "label": "Vitamin C Booster Serums",
+                        "query": "serum"
+                    },
+                    {
+                        "label": "SPF 50+ Sunscreens & Toners",
+                        "query": "sunscreen|toner"
+                    }
                 ]
             },
             {
-                title: "Moisturizers & Body Milk",
-                items: [
-                    { label: "Deep Nourishing Milk", query: "milk" },
-                    { label: "Ceramide Creams", query: "cream" },
-                    { label: "Lightweight Gel Lotions", query: "gel" }
-                ]
-            },
-            {
-                title: "Top Skincare Brands",
-                items: [
-                    { label: "Nivea", brand: "Nivea" },
-                    { label: "Cetaphil", brand: "Cetaphil" },
-                    { label: "Mamaearth", brand: "Mamaearth" },
-                    { label: "Neutrogena", brand: "Neutrogena" }
+                "title": "Top Skincare Brands",
+                "items": [
+                    {
+                        "label": "Nivea",
+                        "brand": "Nivea"
+                    },
+                    {
+                        "label": "Cetaphil",
+                        "brand": "Cetaphil"
+                    },
+                    {
+                        "label": "Neutrogena",
+                        "brand": "Neutrogena"
+                    },
+                    {
+                        "label": "Garnier",
+                        "brand": "Garnier"
+                    },
+                    {
+                        "label": "Pond's",
+                        "brand": "Pond's"
+                    },
+                    {
+                        "label": "Biotique",
+                        "brand": "Biotique"
+                    }
                 ]
             }
         ],
         "Haircare": [
             {
-                title: "Shampoos & Conditioners",
-                items: [
-                    { label: "Anti-Dandruff Shampoos", query: "shampoo" },
-                    { label: "Total Repair 5 Keratin", query: "repair" },
-                    { label: "Deep Hair Spa Masks", query: "conditioner" }
+                "title": "Shampoos, Oils & Masks",
+                "items": [
+                    {
+                        "label": "Repair & Anti-Dandruff Shampoos",
+                        "query": "shampoo"
+                    },
+                    {
+                        "label": "Onion Hair Fall Control Oil",
+                        "query": "hair oil|onion"
+                    },
+                    {
+                        "label": "Keratin Smoothing Hair Masks",
+                        "query": "mask"
+                    },
+                    {
+                        "label": "Ammonia-Free Hair Color",
+                        "query": "hair color"
+                    }
                 ]
             },
             {
-                title: "Top Haircare Brands",
-                items: [
-                    { label: "L'Oreal", brand: "L'Oreal" },
-                    { label: "Tresemme", brand: "Tresemme" },
-                    { label: "Dove", brand: "Dove" },
-                    { label: "Head & Shoulders", brand: "Head & Shoulders" }
+                "title": "Top Haircare Brands",
+                "items": [
+                    {
+                        "label": "L'Oreal",
+                        "brand": "L'Oreal"
+                    },
+                    {
+                        "label": "Dove",
+                        "brand": "Dove"
+                    },
+                    {
+                        "label": "Head & Shoulders",
+                        "brand": "Head & Shoulders"
+                    },
+                    {
+                        "label": "Tresemme",
+                        "brand": "Tresemme"
+                    },
+                    {
+                        "label": "Mamaearth",
+                        "brand": "Mamaearth"
+                    },
+                    {
+                        "label": "Garnier",
+                        "brand": "Garnier"
+                    }
                 ]
             }
         ],
         "Fragrance & Hygiene": [
             {
-                title: "Deodorants & Perfumes",
-                items: [
-                    { label: "Long-Lasting Deodorants", query: "deodorant" },
-                    { label: "Eau De Parfum Luxury", query: "perfume" },
-                    { label: "Woody Gentleman Cologne", query: "cologne" }
+                "title": "Perfumes & Bath Care",
+                "items": [
+                    {
+                        "label": "Eau De Parfum & Men's Sprays",
+                        "query": "parfum|perfume"
+                    },
+                    {
+                        "label": "Liquid Handwash Mega Refills",
+                        "query": "handwash"
+                    },
+                    {
+                        "label": "Moisture Bathing Bar Soaps",
+                        "query": "soap|bar"
+                    }
                 ]
             },
             {
-                title: "Hand & Body Hygiene",
-                items: [
-                    { label: "Germ Protection Handwash", query: "handwash" },
-                    { label: "Moisture Glycerin Soaps", query: "soap" }
-                ]
-            },
-            {
-                title: "Top Fragrance Brands",
-                items: [
-                    { label: "Fogg", brand: "Fogg" },
-                    { label: "Wild Stone", brand: "Wild Stone" },
-                    { label: "Yardley", brand: "Yardley" },
-                    { label: "Dettol", brand: "Dettol" }
+                "title": "Top Fragrance & Hygiene Brands",
+                "items": [
+                    {
+                        "label": "Yardley",
+                        "brand": "Yardley"
+                    },
+                    {
+                        "label": "Beardo",
+                        "brand": "Beardo"
+                    },
+                    {
+                        "label": "Wild Stone",
+                        "brand": "Wild Stone"
+                    },
+                    {
+                        "label": "Fogg",
+                        "brand": "Fogg"
+                    },
+                    {
+                        "label": "Dettol",
+                        "brand": "Dettol"
+                    },
+                    {
+                        "label": "Dove",
+                        "brand": "Dove"
+                    }
                 ]
             }
         ]
     },
-    'Snacks & Munchies': {
+    "Snacks & Munchies": {
         "Chips & Crisps": [
             {
-                title: "Crisps & Nachos",
-                items: [
-                    { label: "Potato Chips & Wafers", query: "chips" },
-                    { label: "Gourmet Corn Nachos", query: "nachos" },
-                    { label: "Roasted Makhana Puffs", query: "makhana" }
+                "title": "Chips, Nachos & Baked",
+                "items": [
+                    {
+                        "label": "Potato Chips & Pringles",
+                        "query": "potato|chips"
+                    },
+                    {
+                        "label": "Cheesy Tortilla Nachos",
+                        "query": "nacho"
+                    },
+                    {
+                        "label": "Baked & Masala Crisps",
+                        "query": "baked|mad angles"
+                    }
                 ]
             },
             {
-                title: "Top Brands",
-                items: [
-                    { label: "Lay's", brand: "Lay's" },
-                    { label: "Pringles", brand: "Pringles" },
-                    { label: "Doritos", brand: "Doritos" },
-                    { label: "Bingo", brand: "Bingo" }
+                "title": "Top Chip Brands",
+                "items": [
+                    {
+                        "label": "Lay's",
+                        "brand": "Lay's"
+                    },
+                    {
+                        "label": "Doritos",
+                        "brand": "Doritos"
+                    },
+                    {
+                        "label": "Pringles",
+                        "brand": "Pringles"
+                    },
+                    {
+                        "label": "Too Yumm",
+                        "brand": "Too Yumm"
+                    },
+                    {
+                        "label": "Bingo",
+                        "brand": "Bingo"
+                    },
+                    {
+                        "label": "Cornitos",
+                        "brand": "Cornitos"
+                    }
                 ]
             }
         ],
         "Biscuits & Cookies": [
             {
-                title: "Cookies & Bakery",
-                items: [
-                    { label: "Choco Filled Molten Lava", query: "choco" },
-                    { label: "Butter Cashew Cookies", query: "butter" },
-                    { label: "Whole Wheat Digestive", query: "digestive" }
+                "title": "Cookies & Cream Biscuits",
+                "items": [
+                    {
+                        "label": "Choco Fills & Soft Cookies",
+                        "query": "choco|cookie"
+                    },
+                    {
+                        "label": "Oreo Cream Biscuits",
+                        "brand": "Oreo"
+                    },
+                    {
+                        "label": "Parle-G & Marie Biscuits",
+                        "query": "glucose|digestive|butter"
+                    }
                 ]
             },
             {
-                title: "Top Brands",
-                items: [
-                    { label: "Dark Fantasy", brand: "Dark Fantasy" },
-                    { label: "Oreo", brand: "Oreo" },
-                    { label: "Britannia", brand: "Britannia" },
-                    { label: "Unibic", brand: "Unibic" }
+                "title": "Top Biscuit Brands",
+                "items": [
+                    {
+                        "label": "Britannia",
+                        "brand": "Britannia"
+                    },
+                    {
+                        "label": "Oreo",
+                        "brand": "Oreo"
+                    },
+                    {
+                        "label": "Parle",
+                        "brand": "Parle"
+                    },
+                    {
+                        "label": "Dark Fantasy",
+                        "brand": "Dark Fantasy"
+                    },
+                    {
+                        "label": "Unibic",
+                        "brand": "Unibic"
+                    }
                 ]
             }
         ],
         "Chocolates & Sweets": [
             {
-                title: "Chocolates & Gifts",
-                items: [
-                    { label: "Dairy Milk Silk Hazelnut", brand: "Cadbury" },
-                    { label: "Ferrero Rocher Truffles", brand: "Ferrero Rocher" },
-                    { label: "Celebrations Gift Boxes", query: "celebration" }
+                "title": "Chocolate Bars & Gift Boxes",
+                "items": [
+                    {
+                        "label": "Silk, KitKat & Snickers",
+                        "query": "silk|kitkat|snickers"
+                    },
+                    {
+                        "label": "75% Dark Real Cocoa",
+                        "query": "dark"
+                    },
+                    {
+                        "label": "Ferrero & Celebrations Boxes",
+                        "query": "gift box"
+                    },
+                    {
+                        "label": "Cadbury",
+                        "brand": "Cadbury"
+                    },
+                    {
+                        "label": "Nestle",
+                        "brand": "Nestle"
+                    }
                 ]
             }
         ],
         "Namkeen & Traditional": [
             {
-                title: "Traditional Namkeen",
-                items: [
-                    { label: "Aloo Bhujia Spicy", brand: "Haldiram's" },
-                    { label: "Royal Shahi Mixture", query: "mixture" },
-                    { label: "Salted Roasted Cashews", brand: "Happilo" }
+                "title": "Bhujia, Mixtures & Almonds",
+                "items": [
+                    {
+                        "label": "Aloo & Bikaneri Bhujia",
+                        "query": "bhujia"
+                    },
+                    {
+                        "label": "Royal Shahi Kaju Mixture",
+                        "query": "mixture|kaju"
+                    },
+                    {
+                        "label": "California Whole Raw Almonds",
+                        "query": "almond"
+                    },
+                    {
+                        "label": "Haldiram's",
+                        "brand": "Haldiram's"
+                    },
+                    {
+                        "label": "Bikaji",
+                        "brand": "Bikaji"
+                    },
+                    {
+                        "label": "Happilo",
+                        "brand": "Happilo"
+                    }
+                ]
+            }
+        ],
+        "Instant Noodles & Pasta": [
+            {
+                "title": "Quick 2-Minute Meals",
+                "items": [
+                    {
+                        "label": "Maggi 2-Minute Masala Noodles",
+                        "brand": "Maggi"
+                    },
+                    {
+                        "label": "YiPPee! Long Slurp Noodles",
+                        "brand": "Sunfeast"
+                    }
                 ]
             }
         ]
     },
-    'Cold Drinks & Beverages': {
+    "Cold Drinks & Beverages": {
         "Tea & Coffee": [
             {
-                title: "Gourmet Coffee",
-                items: [
-                    { label: "100% Freeze-Dried Pure Coffee", query: "freeze" },
-                    { label: "Rich Aroma Ground Coffee", query: "aroma" },
-                    { label: "Davidoff & Nescafe", brand: "Davidoff" }
+                "title": "Chai & Green Tea",
+                "items": [
+                    {
+                        "label": "Assam & Natural Care Tea",
+                        "query": "assam|ctc|herbs"
+                    },
+                    {
+                        "label": "Twinings & Tetley Green Tea",
+                        "query": "green tea"
+                    },
+                    {
+                        "label": "Tata Tea",
+                        "brand": "Tata Tea"
+                    },
+                    {
+                        "label": "Red Label",
+                        "brand": "Red Label"
+                    },
+                    {
+                        "label": "Wagh Bakri",
+                        "brand": "Wagh Bakri"
+                    }
                 ]
             },
             {
-                title: "Assam & Green Tea",
-                items: [
-                    { label: "Assam CTC Gold Leaf", query: "assam" },
-                    { label: "Twinings Green Tea", brand: "Twinings" },
-                    { label: "Wagh Bakri Leaf Tea", brand: "Wagh Bakri" }
+                "title": "Instant & Ground Coffee",
+                "items": [
+                    {
+                        "label": "Nescafe & Bru Instant Coffee",
+                        "query": "instant coffee"
+                    },
+                    {
+                        "label": "Davidoff Imported Ground",
+                        "brand": "Davidoff"
+                    }
+                ]
+            }
+        ],
+        "Energy Drinks": [
+            {
+                "title": "Carbonated Energy Boosters",
+                "items": [
+                    {
+                        "label": "Red Bull Energy Drink",
+                        "brand": "Red Bull"
+                    },
+                    {
+                        "label": "Monster Energy Ultra Zero",
+                        "brand": "Monster"
+                    }
+                ]
+            }
+        ],
+        "Juices & Health Drinks": [
+            {
+                "title": "Real Fruit Juices & Aamras",
+                "items": [
+                    {
+                        "label": "Tropicana 100% Mixed Fruit",
+                        "brand": "Tropicana"
+                    },
+                    {
+                        "label": "Real Alphonso Mango Nectar",
+                        "brand": "Real"
+                    },
+                    {
+                        "label": "Paper Boat Mango Aamras",
+                        "brand": "Paper Boat"
+                    }
                 ]
             }
         ],
         "Cold Drinks & Soda": [
             {
-                title: "Carbonated Drinks",
-                items: [
-                    { label: "Coca-Cola & Thums Up", brand: "Coca-Cola" },
-                    { label: "Sprite Lemon Soda", brand: "Sprite" },
-                    { label: "Appy Fizz Sparkling", brand: "Appy Fizz" }
-                ]
-            }
-        ],
-        "Energy Drinks & Juices": [
-            {
-                title: "Juices & Boosters",
-                items: [
-                    { label: "Red Bull Energy Drink", brand: "Red Bull" },
-                    { label: "Monster Energy", brand: "Monster" },
-                    { label: "Tropicana 100% Fruit", brand: "Tropicana" },
-                    { label: "Paper Boat Mango Aamras", brand: "Paper Boat" }
+                "title": "Colas, Sodas & Sparklers",
+                "items": [
+                    {
+                        "label": "Coca-Cola, Diet Coke & Thums Up",
+                        "query": "coca-cola|diet coke|thums up"
+                    },
+                    {
+                        "label": "Sprite, Fanta & Appy Fizz",
+                        "query": "sprite|fanta|appy"
+                    },
+                    {
+                        "label": "Schweppes Tonic Water",
+                        "brand": "Schweppes"
+                    }
                 ]
             }
         ]
     },
-    'Dairy, Bread & Eggs': {
+    "Dairy, Bread & Eggs": {
         "Milk & Dairy": [
             {
-                title: "Fresh Milk & Paneer",
-                items: [
-                    { label: "Fresh Cow Milk & Toned", brand: "Amul" },
-                    { label: "Mother Dairy Pouch Milk", brand: "Mother Dairy" },
-                    { label: "Epigamia Greek Yogurt", brand: "Epigamia" }
+                "title": "Fresh Milk, Paneer & Curd",
+                "items": [
+                    {
+                        "label": "Amul Taaza, Gold & Curd",
+                        "brand": "Amul"
+                    },
+                    {
+                        "label": "Mother Dairy Full Cream",
+                        "brand": "Mother Dairy"
+                    },
+                    {
+                        "label": "Milky Mist Malai Paneer",
+                        "brand": "Milky Mist"
+                    },
+                    {
+                        "label": "Epigamia Greek Yogurt",
+                        "brand": "Epigamia"
+                    }
                 ]
             }
         ],
         "Butter & Cheese": [
             {
-                title: "Butter & Cheese Blocks",
-                items: [
-                    { label: "Amul Pasteurized Butter", brand: "Amul" },
-                    { label: "Go Cheese Slices & Cubes", brand: "Go Cheese" },
-                    { label: "Britannia Cheese Block", brand: "Britannia" }
+                "title": "Butter, Slices & Pizza Cheese",
+                "items": [
+                    {
+                        "label": "Amul Table Butter & Slices",
+                        "brand": "Amul"
+                    },
+                    {
+                        "label": "Britannia Mozzarella Cheese",
+                        "brand": "Britannia"
+                    },
+                    {
+                        "label": "Go Cheese Cubes",
+                        "brand": "Go Cheese"
+                    },
+                    {
+                        "label": "Nutralite Probiotic Spread",
+                        "brand": "Nutralite"
+                    }
                 ]
             }
         ],
         "Breads & Buns": [
             {
-                title: "Artisan Bakery",
-                items: [
-                    { label: "100% Whole Wheat Bread", query: "wheat" },
-                    { label: "English Oven Multigrain", brand: "English Oven" },
-                    { label: "Harvest Gold Sweet Buns", brand: "Harvest Gold" }
+                "title": "Fresh Loaves & Buns",
+                "items": [
+                    {
+                        "label": "Whole Wheat Brown & White",
+                        "query": "brown bread|sandwich"
+                    },
+                    {
+                        "label": "Zero Maida Protein Multigrain",
+                        "query": "multigrain"
+                    },
+                    {
+                        "label": "Sweet Fruity Snack Buns",
+                        "query": "buns"
+                    }
                 ]
             }
         ],
         "Eggs & Poultry": [
             {
-                title: "Farm Fresh Eggs",
-                items: [
-                    { label: "Eggoz Farm White Eggs", brand: "Eggoz" },
-                    { label: "Kadaknath Protein Eggs", brand: "Kadaknath" }
+                "title": "Farm Fresh Eggs",
+                "items": [
+                    {
+                        "label": "Eggoz Fresh White & Brown",
+                        "brand": "Eggoz"
+                    },
+                    {
+                        "label": "Nature Basket 30-Egg Tray",
+                        "brand": "Nature Basket"
+                    },
+                    {
+                        "label": "Kadaknath Free-Range Eggs",
+                        "brand": "Kadaknath"
+                    }
                 ]
             }
         ]
     },
-    'House Hold': {
+    "House Hold": {
         "Detergents & Laundry": [
             {
-                title: "Laundry Detergents",
-                items: [
-                    { label: "Matic Top & Front Load Powder", query: "matic" },
-                    { label: "Surf Excel Liquid Pouch", brand: "Surf Excel" },
-                    { label: "Ariel Matic Powder", brand: "Ariel" }
+                "title": "Washing Powder & Fabric Care",
+                "items": [
+                    {
+                        "label": "Surf Excel & Ariel Matic",
+                        "query": "surf excel|ariel"
+                    },
+                    {
+                        "label": "Comfort Fabric Conditioner",
+                        "brand": "Comfort"
+                    },
+                    {
+                        "label": "Tide, Rin & Vanish Stain Care",
+                        "query": "tide|rin|vanish"
+                    }
                 ]
             }
         ],
         "Cleaning & Disinfectants": [
             {
-                title: "Surface Cleaners",
-                items: [
-                    { label: "Lizol Citrus Surface Cleaner", brand: "Lizol" },
-                    { label: "Harpic Power Toilet Cleaner", brand: "Harpic" },
-                    { label: "Colin Glass Cleaner", brand: "Colin" },
-                    { label: "Vim & Pril Dishwash", brand: "Vim" }
+                "title": "Floor, Toilet & Dish Care",
+                "items": [
+                    {
+                        "label": "Lizol & Harpic Cleaners",
+                        "query": "lizol|harpic"
+                    },
+                    {
+                        "label": "Vim & Pril Dishwash Gels",
+                        "query": "vim|pril"
+                    },
+                    {
+                        "label": "Colin & Dettol Surface Sprays",
+                        "query": "colin|dettol"
+                    },
+                    {
+                        "label": "Scotch-Brite & Odonil",
+                        "query": "scotch-brite|odonil"
+                    }
                 ]
             }
         ],
         "Pest Control & Paper": [
             {
-                title: "Pest & Paper",
-                items: [
-                    { label: "Good knight Mosquito Refills", brand: "Good knight" },
-                    { label: "Hit Insect Spray", brand: "Hit" },
-                    { label: "Origami Soft Tissue Rolls", brand: "Origami" }
+                "title": "Mosquito Care & Paper Rolls",
+                "items": [
+                    {
+                        "label": "Good knight, All Out & Hit",
+                        "query": "good knight|all out|hit"
+                    },
+                    {
+                        "label": "Origami Kitchen & Toilet Rolls",
+                        "brand": "Origami"
+                    },
+                    {
+                        "label": "Shalimar Garbage Bags",
+                        "brand": "Shalimar"
+                    }
                 ]
             }
         ]
     },
-    'Staples, Atta & Oil': {
+    "Staples, Atta & Oil": {
         "Atta & Flours": [
             {
-                title: "Fresh Atta",
-                items: [
-                    { label: "Aashirvaad Shudh Chakki Atta", brand: "Aashirvaad" },
-                    { label: "Fortune MP Sharbati Atta", brand: "Fortune" },
-                    { label: "Pillsbury Whole Wheat", brand: "Pillsbury" }
+                "title": "Fresh Chakki Atta & Besan",
+                "items": [
+                    {
+                        "label": "Aashirvaad Shudh Chakki Atta",
+                        "brand": "Aashirvaad"
+                    },
+                    {
+                        "label": "Fortune MP & Soft Wheat Atta",
+                        "brand": "Fortune"
+                    },
+                    {
+                        "label": "Pillsbury Chakki Atta",
+                        "brand": "Pillsbury"
+                    },
+                    {
+                        "label": "Tata Sampann Chana Besan",
+                        "brand": "Tata Sampann"
+                    }
                 ]
             }
         ],
         "Edible Oils & Ghee": [
             {
-                title: "Pure Oils & Ghee",
-                items: [
-                    { label: "Fortune Sunlite Refined Oil", brand: "Fortune" },
-                    { label: "Saffola Gold Blended Oil", brand: "Saffola" },
-                    { label: "Dhara Kachi Ghani Mustard", brand: "Dhara" },
-                    { label: "Amul Pure Cow Ghee", brand: "Amul" }
+                "title": "Pure Oils & Cow Ghee",
+                "items": [
+                    {
+                        "label": "Amul & Mother Dairy Ghee",
+                        "query": "ghee"
+                    },
+                    {
+                        "label": "Fortune Sunlite Sunflower Oil",
+                        "brand": "Fortune"
+                    },
+                    {
+                        "label": "Saffola Gold Healthy Heart",
+                        "brand": "Saffola"
+                    },
+                    {
+                        "label": "Dhara Kachi Ghani Mustard",
+                        "brand": "Dhara"
+                    }
                 ]
             }
         ],
         "Rice & Grains": [
             {
-                title: "Basmati & Grains",
-                items: [
-                    { label: "Kohinoor Super Silver Aged", brand: "Kohinoor" },
-                    { label: "Daawat Rozana Daily Rice", brand: "Daawat" },
-                    { label: "Quaker Rolled Oats", brand: "Quaker" }
+                "title": "Basmati Rice & Rolled Oats",
+                "items": [
+                    {
+                        "label": "India Gate Basmati Rice",
+                        "brand": "India Gate"
+                    },
+                    {
+                        "label": "Daawat Biryani Basmati",
+                        "brand": "Daawat"
+                    },
+                    {
+                        "label": "Kohinoor Super Silver",
+                        "brand": "Kohinoor"
+                    },
+                    {
+                        "label": "Quaker Rolled Oats",
+                        "brand": "Quaker"
+                    }
                 ]
             }
         ],
         "Dals & Pulses": [
             {
-                title: "Unpolished Pulses",
-                items: [
-                    { label: "Tata Sampann Toor Dal", brand: "Tata Sampann" },
-                    { label: "Organic Tattva Moong Dal", brand: "Organic Tattva" },
-                    { label: "Everest Chaat Masala", brand: "Everest" }
+                "title": "Unpolished Pulses & Beans",
+                "items": [
+                    {
+                        "label": "Tata Sampann Toor, Moong & Rajma",
+                        "brand": "Tata Sampann"
+                    },
+                    {
+                        "label": "Organic Tattva Chana Dal",
+                        "brand": "Organic Tattva"
+                    }
+                ]
+            }
+        ],
+        "Salt & Sugar": [
+            {
+                "title": "Daily Kitchen Basics",
+                "items": [
+                    {
+                        "label": "Tata Iodized Salt",
+                        "brand": "Tata Salt"
+                    },
+                    {
+                        "label": "Madhur Pure White Sugar",
+                        "brand": "Madhur"
+                    }
+                ]
+            }
+        ],
+        "Spices & Masalas": [
+            {
+                "title": "Authentic Indian Spices",
+                "items": [
+                    {
+                        "label": "Everest Chaat Masala",
+                        "brand": "Everest"
+                    },
+                    {
+                        "label": "MDH Super Garam Masala",
+                        "brand": "MDH"
+                    },
+                    {
+                        "label": "Catch Pure Turmeric Haldi",
+                        "brand": "Catch"
+                    }
                 ]
             }
         ]
@@ -892,7 +1923,7 @@ const SUB_TYPE_IMAGES = {
     "Butter & Cheese": "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=500&auto=format&fit=crop&q=80&sig=dry-amul-pasteurised-butter",
     "Chips & Crisps": "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=500&auto=format&fit=crop&q=80",
     "Chocolates & Sweets": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=500&auto=format&fit=crop&q=80",
-    "Cleaning & Disinfectants": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80&sig=hh-lizol-disinfectant-floor-cleaner",
+    "Cleaning & Disinfectants": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=500&auto=format&fit=crop&q=80",
     "Cold Drinks & Soda": "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=500&auto=format&fit=crop&q=80",
     "Cookware": "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=500&auto=format&fit=crop&q=80",
     "Dals & Pulses": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500&auto=format&fit=crop&q=80",
@@ -903,27 +1934,29 @@ const SUB_TYPE_IMAGES = {
     "Footwear & Shoes": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=80",
     "Fragrance & Hygiene": "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=500&auto=format&fit=crop&q=80",
     "Furnishing & Decor": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=500&auto=format&fit=crop&q=80",
+    "Girls Apparel": "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=500&auto=format&fit=crop&q=80",
     "Grooming Tools": "https://images.unsplash.com/photo-1621607512214-68297480165e?w=500&auto=format&fit=crop&q=80",
     "Haircare": "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=500&auto=format&fit=crop&q=80",
     "Instant Noodles & Pasta": "https://images.unsplash.com/photo-1612927601601-6638404737ce?w=500&auto=format&fit=crop&q=80",
     "Juices & Health Drinks": "https://images.unsplash.com/photo-1613478223719-2ab802602423?w=500&auto=format&fit=crop&q=80",
-    "Men's Apparel": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&auto=format&fit=crop&q=80",
+    "Kids Apparel": "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500&auto=format&fit=crop&q=80",
+    "Men's Apparel": "/images/products/mens-sherwani-maroon.jpg",
     "Milk & Dairy": "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500&auto=format&fit=crop&q=80",
     "Namkeen & Traditional": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&auto=format&fit=crop&q=80",
-    "Pest Control & Paper": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80&sig=hh-goodknight-gold-flash",
+    "Pest Control & Paper": "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=500&auto=format&fit=crop&q=80",
     "Power & Chargers": "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500&auto=format&fit=crop&q=80",
     "Rice & Grains": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500&auto=format&fit=crop&q=80&sig=stp-indiagate-basmati-rice",
     "Salt & Sugar": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500&auto=format&fit=crop&q=80&sig=stp-tata-salt-iodized",
     "Skincare": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500&auto=format&fit=crop&q=80",
-    "Smartphones": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500&auto=format&fit=crop&q=80",
+    "Smartphones": "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=500&auto=format&fit=crop&q=80",
     "Smartwatches": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&auto=format&fit=crop&q=80",
     "Speakers": "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=500&auto=format&fit=crop&q=80",
     "Spices & Masalas": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=500&auto=format&fit=crop&q=80",
     "Storage & Flasks": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500&auto=format&fit=crop&q=80",
-    "TWS & Audio": "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=500&auto=format&fit=crop&q=80",
     "Tea & Coffee": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=500&auto=format&fit=crop&q=80",
     "Tech Accessories": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=500&auto=format&fit=crop&q=80",
-    "Watches & Accessories": "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500&auto=format&fit=crop&q=80&sig=fsh-titan-octane-chronograph",
+    "TWS & Audio": "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=500&auto=format&fit=crop&q=80",
+    "Watches & Accessories": "/images/products/watch-casio-edifice.jpg",
     "Women's Ethnic": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&auto=format&fit=crop&q=80"
 };
 
@@ -1014,6 +2047,7 @@ export class ContainerView {
 
         this.selectedFilters = {
             subTypes: new Set(),
+            genders: new Set(),
             brands: new Set(),
             priceRanges: new Set(),
             ratings: new Set(),
@@ -1537,22 +2571,15 @@ export class ContainerView {
         this.startSearchHubTypewriter();
         setTimeout(() => { this.searchHubInput?.focus(); }, 80);
 
+        this.resetSearchHubState(false);
         if (initialQuery) {
             if (this.searchHubInput) {
                 this.searchHubInput.value = initialQuery;
                 if (this.searchHubClearBtn) this.searchHubClearBtn.style.display = 'flex';
             }
-            this.executeSearchHubQuery(initialQuery);
-        } else {
-            if (this.searchHubInput) {
-                this.searchHubInput.value = '';
-                if (this.searchHubClearBtn) this.searchHubClearBtn.style.display = 'none';
-            }
-            if (this.searchHubResultsMeta) this.searchHubResultsMeta.style.display = 'none';
-            if (this.searchHubAiBanner) this.searchHubAiBanner.style.display = 'flex';
-            if (this.searchHubInfiniteLoader) this.searchHubInfiniteLoader.style.display = 'flex';
-            this.renderSearchHubDiscoveryFeed(true);
+            this.searchHubState.query = initialQuery.trim();
         }
+        this.applySearchHubState();
 
         if (window.lucide) lucide.createIcons();
     }
@@ -1607,51 +2634,33 @@ export class ContainerView {
         this.searchHubActiveFilter = 'all';
         this.searchHubCurrentFilteredList = null;
         this.searchHubPlaceholderTimer = null;
+        this.searchHubState = {
+            query: '',
+            gender: 'all',
+            category: 'all',
+            quickFilter: 'all',
+            sort: 'featured'
+        };
 
         // Back button navigation
         this.searchHubBackBtn?.addEventListener('click', () => {
             this.hideSearchHubView();
         });
 
-        // Clear button
+        // Clear button (clears search text only while keeping selected chips/filters)
         this.searchHubClearBtn?.addEventListener('click', () => {
             if (this.searchHubInput) {
                 this.searchHubInput.value = '';
                 this.searchHubInput.focus();
             }
             if (this.searchHubClearBtn) this.searchHubClearBtn.style.display = 'none';
-            if (this.searchHubResultsMeta) this.searchHubResultsMeta.style.display = 'none';
-            if (this.searchHubAiBanner) this.searchHubAiBanner.style.display = 'flex';
-            if (this.searchHubInfiniteLoader) this.searchHubInfiniteLoader.style.display = 'flex';
-            this.searchHubCurrentFilteredList = null;
-            this.renderSearchHubDiscoveryFeed(true);
+            this.searchHubState.query = '';
+            this.applySearchHubState();
         });
 
         // Reset all button
         this.searchHubResetBtn?.addEventListener('click', () => {
-            if (this.searchHubInput) this.searchHubInput.value = '';
-            if (this.searchHubClearBtn) this.searchHubClearBtn.style.display = 'none';
-            if (this.searchHubResultsMeta) this.searchHubResultsMeta.style.display = 'none';
-            if (this.searchHubAiBanner) this.searchHubAiBanner.style.display = 'flex';
-            if (this.searchHubInfiniteLoader) this.searchHubInfiniteLoader.style.display = 'flex';
-            this.searchHubActiveFilter = 'all';
-            this.searchHubCurrentFilteredList = null;
-
-            const genderLabel = document.getElementById('chipGenderLabel');
-            if (genderLabel) genderLabel.textContent = 'Gender';
-            const sortLabel = document.getElementById('chipSortLabel');
-            if (sortLabel) sortLabel.textContent = 'Sort';
-            const catLabel = document.getElementById('chipCategoriesLabel');
-            if (catLabel) catLabel.textContent = 'Categories';
-
-            this.searchHubFilterStrip?.querySelectorAll('.search-chip').forEach(c => c.classList.remove('active'));
-            this.searchHubFilterStrip?.querySelector('.search-chip[data-filter="all"]')?.classList.add('active');
-
-            document.querySelectorAll('#genderMenuOptions .popup-menu-item').forEach(b => b.classList.toggle('active', b.dataset.gender === 'all'));
-            document.querySelectorAll('#sortMenuOptions .popup-menu-item').forEach(b => b.classList.toggle('active', b.dataset.sort === 'featured'));
-            document.querySelectorAll('#categoriesMenuOptions .popup-menu-item').forEach(b => b.classList.toggle('active', b.dataset.category === 'all'));
-
-            this.renderSearchHubDiscoveryFeed(true);
+            this.resetSearchHubState(true);
         });
 
         // Live Search Input Handler with Debounce
@@ -1663,15 +2672,7 @@ export class ContainerView {
             }
             clearTimeout(debounceTimer);
             debounceTimer = setTimeout(() => {
-                if (query.length > 0) {
-                    this.executeSearchHubQuery(query);
-                } else {
-                    if (this.searchHubResultsMeta) this.searchHubResultsMeta.style.display = 'none';
-                    if (this.searchHubAiBanner) this.searchHubAiBanner.style.display = 'flex';
-                    if (this.searchHubInfiniteLoader) this.searchHubInfiniteLoader.style.display = 'flex';
-                    this.searchHubCurrentFilteredList = null;
-                    this.renderSearchHubDiscoveryFeed(true);
-                }
+                this.executeSearchHubQuery(query);
             }, 120);
         });
 
@@ -1779,16 +2780,6 @@ export class ContainerView {
             const itemBtn = e.target.closest('.popup-menu-item');
             if (!itemBtn) return;
             const gender = itemBtn.dataset.gender || 'all';
-            document.querySelectorAll('#genderMenuOptions .popup-menu-item').forEach(b => b.classList.remove('active'));
-            itemBtn.classList.add('active');
-
-            const labelMap = { all: 'Gender', men: 'Men', women: 'Women', boys: 'Kids & Boys', girls: 'Girls' };
-            const labelEl = document.getElementById('chipGenderLabel');
-            if (labelEl) labelEl.textContent = labelMap[gender] || 'Gender';
-
-            const chip = document.getElementById('chipGenderBtn');
-            if (chip) chip.classList.toggle('active', gender !== 'all');
-
             closeAllFilterMenus();
             this.filterSearchHubByGender(gender);
         });
@@ -1798,22 +2789,6 @@ export class ContainerView {
             const itemBtn = e.target.closest('.popup-menu-item');
             if (!itemBtn) return;
             const sortVal = itemBtn.dataset.sort || 'featured';
-            document.querySelectorAll('#sortMenuOptions .popup-menu-item').forEach(b => b.classList.remove('active'));
-            itemBtn.classList.add('active');
-
-            const labelMap = {
-                featured: 'Sort',
-                'price-low': 'Price: Low-High',
-                'price-high': 'Price: High-Low',
-                rating: 'Rating 4.5+ ⭐',
-                discount: 'Biggest % Off'
-            };
-            const labelEl = document.getElementById('chipSortLabel');
-            if (labelEl) labelEl.textContent = labelMap[sortVal] || 'Sort';
-
-            const chip = document.getElementById('chipSortBtn');
-            if (chip) chip.classList.toggle('active', sortVal !== 'featured');
-
             closeAllFilterMenus();
             this.sortSearchHubItems(sortVal);
         });
@@ -1824,27 +2799,6 @@ export class ContainerView {
             const itemBtn = e.target.closest('.popup-menu-item');
             if (!itemBtn) return;
             const cat = itemBtn.dataset.category || 'all';
-            document.querySelectorAll('#categoriesMenuOptions .popup-menu-item').forEach(b => b.classList.remove('active'));
-            itemBtn.classList.add('active');
-
-            const labelMap = {
-                'all': 'Categories',
-                'Fashion & Apparel': 'Fashion',
-                'Electronics & Gadgets': 'Electronics',
-                'Home & Kitchen': 'Home & Kitchen',
-                'Beauty & Personal Care': 'Beauty',
-                'Cold Drinks & Beverages': 'Beverages',
-                'Snacks & Munchies': 'Snacks',
-                'Dairy, Bread & Eggs': 'Dairy & Eggs',
-                'Staples, Atta & Oil': 'Staples & Atta',
-                'House Hold': 'Household'
-            };
-            const labelEl = document.getElementById('chipCategoriesLabel');
-            if (labelEl) labelEl.textContent = labelMap[cat] || (cat === 'all' ? 'Categories' : cat);
-
-            const chip = document.getElementById('chipCategoriesBtn');
-            if (chip) chip.classList.toggle('active', cat !== 'all');
-
             closeAllFilterMenus();
             this.filterSearchHubByCategory(cat);
         });
@@ -1857,13 +2811,6 @@ export class ContainerView {
             if (['gender', 'sort', 'categories'].includes(filter)) {
                 return; // Handled by separate popup menus
             }
-            this.searchHubFilterStrip.querySelectorAll('.search-chip').forEach(c => {
-                if (!['gender', 'sort', 'categories'].includes(c.dataset.filter)) {
-                    c.classList.remove('active');
-                }
-            });
-            chip.classList.add('active');
-            this.searchHubActiveFilter = filter;
             this.applySearchHubFilter(filter);
         });
 
@@ -2324,171 +3271,288 @@ export class ContainerView {
         if (window.lucide) lucide.createIcons();
     }
 
-    filterSearchHubByGender(gender) {
-        if (!gender || gender === 'all') {
+    matchesGenderFilter(item, gender) {
+        const g = (gender || '').toLowerCase().trim();
+        if (!g || g === 'all') return true;
+
+        // 1. Authoritative item.gender check (STRICT isolation: no unisex cross-gender bleed)
+        if (item.gender) {
+            return item.gender.toLowerCase().trim() === g;
+        }
+
+        // 2. Word-boundary semantic fallback only for untagged Fashion items
+        const type = (item.type || '').toLowerCase();
+        if (!type.includes('fashion')) return false;
+
+        const combined = `${item.name || ''} ${item.subType || ''}`.toLowerCase();
+        const hasWomen = /\bwomen(?:'s|s)?\b|\b(saree|lehenga|anarkali|kurti|palazzo|churidar)\b/i.test(combined);
+        const hasMen = /\bmen(?:'s|s)?\b|\b(sherwani|nehru|blazer|tuxedo|bandhgala)\b/i.test(combined);
+        const hasBoys = /\bboys?\b|\bkids?\b/i.test(combined) && !/\bkidney\b/i.test(combined);
+        const hasGirls = /\bgirls?\b|\bfrock\b/i.test(combined);
+
+        if (g === 'boys') return hasBoys && !hasGirls;
+        if (g === 'girls') return hasGirls;
+        if (g === 'women') return hasWomen && !hasMen && !hasGirls && !hasBoys;
+        if (g === 'men') return hasMen && !hasWomen && !hasGirls && !hasBoys;
+        if (g === 'unisex') return /\bunisex\b/i.test(combined);
+        return false;
+    }
+
+    matchesCategoryFilter(item, category) {
+        if (!category || category === 'all') return true;
+        const c = category.toLowerCase().trim();
+        const type = (item.type || '').toLowerCase().trim();
+        if (type === c) return true;
+        if (c.includes('fashion') && type.includes('fashion')) return true;
+        if (c.includes('electronic') && type.includes('electronic')) return true;
+        if ((c.includes('home') || c.includes('kitchen')) && (type.includes('home') || type.includes('kitchen'))) return true;
+        if ((c.includes('beauty') || c.includes('personal') || c.includes('grooming')) && (type.includes('beauty') || type.includes('personal'))) return true;
+        if ((c.includes('beverage') || c.includes('drink')) && (type.includes('beverage') || type.includes('drink'))) return true;
+        if (c.includes('snack') && type.includes('snack')) return true;
+        if ((c.includes('dairy') || c.includes('bread') || c.includes('egg')) && (type.includes('dairy') || type.includes('bread') || type.includes('egg'))) return true;
+        if ((c.includes('staple') || c.includes('atta') || c.includes('oil') || c.includes('grain')) && (type.includes('staple') || type.includes('atta') || type.includes('oil'))) return true;
+        if ((c.includes('house') || c.includes('cleaning')) && (type.includes('house') || type.includes('cleaning'))) return true;
+        return false;
+    }
+
+    matchesSearchQuery(item, rawQuery) {
+        const raw = (rawQuery || '').toString().toLowerCase().trim();
+        if (!raw) return true;
+
+        const name = (item.name || '').toLowerCase();
+        const brand = (item.brand || '').toLowerCase();
+        const subType = (item.subType || '').toLowerCase();
+        const type = (item.type || '').toLowerCase();
+        const unit = (item.unit || '').toLowerCase();
+        const gender = (item.gender || '').toLowerCase();
+        const hay = `${name} ${brand} ${subType} ${type} ${unit} ${gender}`;
+
+        const matchToken = (text, token) => {
+            if (/^mens?$|^men's$/.test(token)) {
+                return /(?:^|[^a-z0-9])men(?:'s|s)?(?=$|[^a-z0-9])/i.test(text) && !/(?:^|[^a-z0-9])women(?:'s|s)?(?=$|[^a-z0-9])/i.test(text);
+            }
+            if (/^womens?$|^women's$/.test(token)) {
+                return /(?:^|[^a-z0-9])women(?:'s|s)?(?=$|[^a-z0-9])/i.test(text) || /\b(saree|lehenga|anarkali|kurti|palazzo|churidar)\b/i.test(text);
+            }
+            const esc = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const strictWordTokens = new Set([
+                'man', 'woman', 'boy', 'boys', 'girl', 'girls', 'kid', 'kids',
+                'mat', 'mats', 'top', 'tops', 'tee', 'tees',
+                'suit', 'suits', 'set', 'sets', 'oil', 'bar', 'car', 'bt', '5g'
+            ]);
+            if (strictWordTokens.has(token) || token.length <= 3) {
+                return new RegExp(`(?:^|[^a-z0-9])${esc}(?=$|[^a-z0-9])`, 'i').test(text);
+            }
+            return text.includes(token);
+        };
+
+        const matchBranch = (branch) => {
+            const cleaned = branch.trim();
+            if (!cleaned) return false;
+            if (/^mens?$|^men's$/.test(cleaned)) {
+                return gender ? gender === 'men' : matchToken(hay, 'men') && !matchToken(hay, 'girls') && !matchToken(hay, 'boys');
+            }
+            if (/^womens?$|^women's$/.test(cleaned)) {
+                return gender ? gender === 'women' : matchToken(hay, 'women') && !matchToken(hay, 'girls');
+            }
+            if (/^boys?$/.test(cleaned)) {
+                return gender ? gender === 'boys' : (matchToken(hay, 'boys') || matchToken(hay, 'boy'));
+            }
+            if (/^girls?$/.test(cleaned)) {
+                return gender ? gender === 'girls' : (matchToken(hay, 'girls') || matchToken(hay, 'girl'));
+            }
+
+            const words = cleaned.split(/\s+/).filter(Boolean);
+            return words.every(w => {
+                if (/^mens?$|^men's$/.test(w)) {
+                    if (gender && gender !== 'men') return false;
+                    return matchToken(hay, 'men');
+                }
+                if (/^womens?$|^women's$/.test(w)) {
+                    if (gender && gender !== 'women') return false;
+                    return matchToken(hay, 'women');
+                }
+                return matchToken(hay, w);
+            });
+        };
+
+        if (raw.includes('|')) {
+            return raw.split('|').some(branch => matchBranch(branch));
+        }
+        return matchBranch(raw);
+    }
+
+    syncSearchHubUI() {
+        const st = this.searchHubState || { query: '', gender: 'all', category: 'all', quickFilter: 'all', sort: 'featured' };
+
+        const genderLabels = { all: 'Gender', men: 'Men', women: 'Women', boys: 'Kids & Boys', girls: 'Girls' };
+        const genderLabelEl = document.getElementById('chipGenderLabel');
+        if (genderLabelEl) genderLabelEl.textContent = genderLabels[st.gender] || 'Gender';
+        const genderChip = document.getElementById('chipGenderBtn');
+        if (genderChip) genderChip.classList.toggle('active', st.gender !== 'all');
+        document.querySelectorAll('#genderMenuOptions .popup-menu-item').forEach(b => b.classList.toggle('active', (b.dataset.gender || 'all') === st.gender));
+
+        const sortLabels = {
+            featured: 'Sort',
+            'price-low': 'Price: Low-High',
+            'price-high': 'Price: High-Low',
+            rating: 'Rating 4.5+ ⭐',
+            discount: 'Biggest % Off'
+        };
+        const sortLabelEl = document.getElementById('chipSortLabel');
+        if (sortLabelEl) sortLabelEl.textContent = sortLabels[st.sort] || 'Sort';
+        const sortChip = document.getElementById('chipSortBtn');
+        if (sortChip) sortChip.classList.toggle('active', st.sort !== 'featured');
+        document.querySelectorAll('#sortMenuOptions .popup-menu-item').forEach(b => b.classList.toggle('active', (b.dataset.sort || 'featured') === st.sort));
+
+        const catLabels = {
+            'all': 'Categories',
+            'Fashion & Apparel': 'Fashion',
+            'Electronics & Gadgets': 'Electronics',
+            'Home & Kitchen': 'Home & Kitchen',
+            'Beauty & Personal Care': 'Beauty',
+            'Cold Drinks & Beverages': 'Beverages',
+            'Snacks & Munchies': 'Snacks',
+            'Dairy, Bread & Eggs': 'Dairy & Eggs',
+            'Staples, Atta & Oil': 'Staples & Atta',
+            'House Hold': 'Household'
+        };
+        const catLabelEl = document.getElementById('chipCategoriesLabel');
+        if (catLabelEl) catLabelEl.textContent = catLabels[st.category] || (st.category === 'all' ? 'Categories' : st.category);
+        const catChip = document.getElementById('chipCategoriesBtn');
+        if (catChip) catChip.classList.toggle('active', st.category !== 'all');
+        document.querySelectorAll('#categoriesMenuOptions .popup-menu-item').forEach(b => b.classList.toggle('active', (b.dataset.category || 'all') === st.category));
+
+        this.searchHubActiveFilter = st.quickFilter;
+        this.searchHubFilterStrip?.querySelectorAll('.search-chip').forEach(c => {
+            if (!['gender', 'sort', 'categories'].includes(c.dataset.filter)) {
+                c.classList.toggle('active', c.dataset.filter === st.quickFilter);
+            }
+        });
+    }
+
+    resetSearchHubState(renderFeed = true) {
+        this.searchHubState = {
+            query: '',
+            gender: 'all',
+            category: 'all',
+            quickFilter: 'all',
+            sort: 'featured'
+        };
+        if (this.searchHubInput) this.searchHubInput.value = '';
+        if (this.searchHubClearBtn) this.searchHubClearBtn.style.display = 'none';
+        this.syncSearchHubUI();
+        if (renderFeed) {
+            this.applySearchHubState();
+        }
+    }
+
+    applySearchHubState() {
+        if (!this.searchHubMasonryGrid) return;
+        if (!this.searchHubState) {
+            this.searchHubState = { query: '', gender: 'all', category: 'all', quickFilter: 'all', sort: 'featured' };
+        }
+        const { query, gender, category, quickFilter, sort } = this.searchHubState;
+        this.syncSearchHubUI();
+
+        const isDefault = !query && gender === 'all' && category === 'all' && quickFilter === 'all' && sort === 'featured';
+        if (isDefault) {
+            this.searchHubCurrentFilteredList = null;
             if (this.searchHubResultsMeta) this.searchHubResultsMeta.style.display = 'none';
             if (this.searchHubAiBanner) this.searchHubAiBanner.style.display = 'flex';
             if (this.searchHubInfiniteLoader) this.searchHubInfiniteLoader.style.display = 'flex';
-            this.searchHubCurrentFilteredList = null;
             this.renderSearchHubDiscoveryFeed(true);
             return;
         }
 
-        const g = gender.toLowerCase().trim();
-        const items = this.data.filter(item => {
-            // 1. Explicit authoritative gender property
-            if (item.gender) {
-                const ig = item.gender.toLowerCase();
-                if (g === 'men') return ig === 'men' || ig === 'unisex';
-                if (g === 'women') return ig === 'women' || ig === 'unisex';
-                if (g === 'boys') return ig === 'boys';
-                if (g === 'girls') return ig === 'girls';
-                return ig === g;
-            }
+        let items = [...this.data];
 
-            // 2. Strict semantic fallback for non-tagged items
-            const name = (item.name || '').toLowerCase();
-            const sub = (item.subType || '').toLowerCase();
-            const type = (item.type || '').toLowerCase();
+        if (category !== 'all') {
+            items = items.filter(p => this.matchesCategoryFilter(p, category));
+        }
 
-            // Only fashion items are gender-filtered
-            if (!type.includes('fashion')) return false;
+        if (gender !== 'all') {
+            items = items.filter(item => this.matchesGenderFilter(item, gender));
+        }
 
-            if (g === 'boys') {
-                return (name.includes('boy') || sub.includes('boy') || (name.includes('kid') && !name.includes('kidney')) || sub.includes('kid')) && !name.includes('girl');
-            } else if (g === 'girls') {
-                return name.includes('girl') || sub.includes('girl') || name.includes('frock');
-            } else if (g === 'women') {
-                const isWomenWord = name.includes('women') || sub.includes('women') || name.includes('saree') || name.includes('lehenga') || name.includes('anarkali') || name.includes('kurti') || name.includes('palazzo') || name.includes('choli') || name.includes('churidar');
-                const isMenWord = name.includes('men ') || name.includes("men'") || name.includes(' men') || sub.includes('men');
-                return isWomenWord && !isMenWord && !name.includes('girl');
-            } else if (g === 'men') {
-                const isMenWord = name.includes('men ') || name.includes("men'") || name.includes(' men') || sub.includes('men') || name.includes('sherwani') || name.includes('nehru') || name.includes('blazer') || name.includes('tuxedo') || name.includes('bandhgala');
-                const isWomenWord = name.includes('women') || sub.includes('women') || name.includes('saree') || name.includes('lehenga');
-                const isKidWord = name.includes('kid') || name.includes('boy') || name.includes('girl');
-                return isMenWord && !isWomenWord && !isKidWord;
-            }
-            return false;
-        });
+        if (quickFilter === 'under999') {
+            items = items.filter(p => p.discount_price <= 999);
+        } else if (quickFilter === 'fast') {
+            items = items.filter(p => p.stock >= 20 || p.isFlashDeal);
+        } else if (quickFilter === 'topbrands') {
+            const topBrands = new Set([
+                'manyavar', 'raymond', "levi's", 'peter england', 'allen solly', 'puma', 'adidas', 'nike',
+                'biba', 'libas', 'apple', 'sony', 'samsung', 'oneplus', 'titan', 'casio', 'ray-ban'
+            ]);
+            items = items.filter(p => {
+                const b = (p.brand || '').toLowerCase().trim();
+                return topBrands.has(b) || [...topBrands].some(tb => b.startsWith(tb + ' '));
+            });
+        }
 
-        this.searchHubCurrentFilteredList = items;
-        const labelMap = { 
-            men: "Men's Collection", 
-            women: "Women's Collection", 
-            boys: "Kids & Boys Collection", 
-            girls: "Girls Collection" 
-        };
-        this.renderSearchHubProductGrid(items, labelMap[g] || gender);
-    }
+        if (query) {
+            items = items.filter(item => this.matchesSearchQuery(item, query));
+        }
 
-    sortSearchHubItems(sortVal) {
-        let source = this.searchHubCurrentFilteredList && this.searchHubCurrentFilteredList.length > 0 
-            ? [...this.searchHubCurrentFilteredList] 
-            : [...this.data];
-
-        if (sortVal === 'price-low') {
-            source.sort((a, b) => a.discount_price - b.discount_price);
-        } else if (sortVal === 'price-high') {
-            source.sort((a, b) => b.discount_price - a.discount_price);
-        } else if (sortVal === 'rating') {
-            source.sort((a, b) => (b.rating || 4.5) - (a.rating || 4.5));
-        } else if (sortVal === 'discount') {
-            source.sort((a, b) => {
-                const discA = ((a.price - a.discount_price) / a.price);
-                const discB = ((b.price - b.discount_price) / b.price);
+        if (sort === 'price-low') {
+            items.sort((a, b) => a.discount_price - b.discount_price);
+        } else if (sort === 'price-high') {
+            items.sort((a, b) => b.discount_price - a.discount_price);
+        } else if (sort === 'rating') {
+            items.sort((a, b) => parseFloat(this.getProductRating(b).score) - parseFloat(this.getProductRating(a).score));
+        } else if (sort === 'discount') {
+            items.sort((a, b) => {
+                const discA = (a.price - a.discount_price) / a.price;
+                const discB = (b.price - b.discount_price) / b.price;
                 return discB - discA;
             });
         } else {
-            if (!this.searchHubCurrentFilteredList) {
-                this.renderSearchHubDiscoveryFeed(true);
-                return;
-            }
+            items.sort((a, b) => (b.price - b.discount_price) - (a.price - a.discount_price));
         }
 
-        const sortLabels = {
-            'price-low': 'Price: Low to High',
-            'price-high': 'Price: High to Low',
-            rating: 'Rating: 4.5+ ⭐',
-            discount: 'Biggest Discount',
-            featured: 'Featured'
-        };
-        this.renderSearchHubProductGrid(source, sortLabels[sortVal] || 'Sorted');
+        const metaParts = [];
+        const genderNames = { men: 'Men', women: 'Women', boys: 'Kids & Boys', girls: 'Girls' };
+        if (gender !== 'all') metaParts.push(genderNames[gender] || gender);
+        if (category !== 'all') metaParts.push(category === 'House Hold' ? 'Household' : category);
+        if (quickFilter === 'under999') metaParts.push('Under ₹999');
+        else if (quickFilter === 'fast') metaParts.push('10 Mins Express');
+        else if (quickFilter === 'topbrands') metaParts.push('Top Brands');
+        if (query) metaParts.push(`"${query}"`);
+        const sortText = { 'price-low': 'Price: Low-High', 'price-high': 'Price: High-Low', rating: 'Top Rated', discount: 'Biggest % Off' };
+        if (sort !== 'featured') metaParts.push(sortText[sort] || sort);
+
+        this.searchHubCurrentFilteredList = items;
+        this.renderSearchHubProductGrid(items, metaParts.join(' • '));
+    }
+
+    filterSearchHubByGender(gender) {
+        if (!this.searchHubState) this.resetSearchHubState(false);
+        this.searchHubState.gender = (gender || 'all').toLowerCase().trim();
+        this.applySearchHubState();
+    }
+
+    sortSearchHubItems(sortVal) {
+        if (!this.searchHubState) this.resetSearchHubState(false);
+        this.searchHubState.sort = sortVal || 'featured';
+        this.applySearchHubState();
     }
 
     filterSearchHubByCategory(category) {
-        if (!category || category === 'all') {
-            if (this.searchHubResultsMeta) this.searchHubResultsMeta.style.display = 'none';
-            if (this.searchHubAiBanner) this.searchHubAiBanner.style.display = 'flex';
-            if (this.searchHubInfiniteLoader) this.searchHubInfiniteLoader.style.display = 'flex';
-            this.searchHubCurrentFilteredList = null;
-            this.renderSearchHubDiscoveryFeed(true);
-            return;
-        }
-
-        const c = category.toLowerCase().trim();
-        const items = this.data.filter(p => {
-            const type = (p.type || '').toLowerCase().trim();
-            if (type === c) return true;
-            if (c.includes('fashion') && type.includes('fashion')) return true;
-            if (c.includes('electronic') && type.includes('electronic')) return true;
-            if ((c.includes('home') || c.includes('kitchen')) && (type.includes('home') || type.includes('kitchen'))) return true;
-            if ((c.includes('beauty') || c.includes('personal') || c.includes('grooming')) && (type.includes('beauty') || type.includes('personal'))) return true;
-            if ((c.includes('beverage') || c.includes('drink')) && (type.includes('beverage') || type.includes('drink'))) return true;
-            if (c.includes('snack') && type.includes('snack')) return true;
-            if ((c.includes('dairy') || c.includes('bread') || c.includes('egg')) && (type.includes('dairy') || type.includes('bread') || type.includes('egg'))) return true;
-            if ((c.includes('staple') || c.includes('atta') || c.includes('oil') || c.includes('grain')) && (type.includes('staple') || type.includes('atta') || type.includes('oil'))) return true;
-            if ((c.includes('house') || c.includes('cleaning')) && (type.includes('house') || type.includes('cleaning'))) return true;
-            return false;
-        });
-
-        this.searchHubCurrentFilteredList = items;
-        const displayCategory = category === 'House Hold' ? 'Household Essentials' : category;
-        this.renderSearchHubProductGrid(items, displayCategory);
+        if (!this.searchHubState) this.resetSearchHubState(false);
+        this.searchHubState.category = category || 'all';
+        this.applySearchHubState();
     }
 
     executeSearchHubQuery(query) {
-        if (!this.searchHubMasonryGrid) return;
-        const q = (query || '').toLowerCase().trim();
-        if (!q) {
-            this.searchHubCurrentFilteredList = null;
-            this.renderSearchHubDiscoveryFeed(true);
-            return;
-        }
-
-        const matches = this.data.filter(item => 
-            (item.name && item.name.toLowerCase().includes(q)) ||
-            (item.brand && item.brand.toLowerCase().includes(q)) ||
-            (item.subType && item.subType.toLowerCase().includes(q)) ||
-            (item.type && item.type.toLowerCase().includes(q))
-        );
-
-        this.searchHubCurrentFilteredList = matches;
-        this.renderSearchHubProductGrid(matches, `Search: "${query}"`);
+        if (!this.searchHubState) this.resetSearchHubState(false);
+        this.searchHubState.query = (query || '').trim();
+        this.applySearchHubState();
     }
 
     applySearchHubFilter(filterKey) {
-        if (!this.searchHubMasonryGrid) return;
-        if (filterKey === 'all') {
-            this.searchHubCurrentFilteredList = null;
-            if (this.searchHubResultsMeta) this.searchHubResultsMeta.style.display = 'none';
-            if (this.searchHubAiBanner) this.searchHubAiBanner.style.display = 'flex';
-            if (this.searchHubInfiniteLoader) this.searchHubInfiniteLoader.style.display = 'flex';
-            this.renderSearchHubDiscoveryFeed(true);
-            return;
-        }
-
-        let filtered = [];
-        if (filterKey === 'under999') {
-            filtered = this.data.filter(p => p.discount_price <= 999);
-        } else if (filterKey === 'fast') {
-            filtered = this.data.filter(p => p.stock >= 20 || p.isFlashDeal);
-        } else if (filterKey === 'topbrands') {
-            const brands = ['manyavar', 'raymond', 'levi', 'peter england', 'allen solly', 'puma', 'adidas', 'nike', 'biba', 'libas', 'apple', 'sony', 'samsung'];
-            filtered = this.data.filter(p => brands.some(b => (p.brand || '').toLowerCase().includes(b)));
-        }
-
-        this.searchHubCurrentFilteredList = filtered;
-        this.renderSearchHubProductGrid(filtered, filterKey.toUpperCase());
+        if (!this.searchHubState) this.resetSearchHubState(false);
+        this.searchHubState.quickFilter = filterKey || 'all';
+        this.applySearchHubState();
     }
 
     renderCategoriesHub(selectedCategory = 'Trending Now') {
@@ -2710,24 +3774,15 @@ export class ContainerView {
         panelContainer.querySelectorAll('.hub-spotlight-chip').forEach(chip => {
             chip.addEventListener('click', () => {
                 const filter = chip.dataset.filter;
-                if (filter === 'deals') {
-                    this.showCategoryView('All Products');
-                    const flashSale = document.getElementById('flashSaleBanner');
-                    if (flashSale) flashSale.scrollIntoView({ behavior: 'smooth' });
+                if (filter === 'deals' || filter === 'rewards') {
+                    this.showCategoryView(targetCategory, { discount: filter === 'deals' ? '30' : '20', sort: 'discount' });
                 } else if (filter === 'rated') {
-                    this.showCategoryView(targetCategory);
-                    if (this.sortSelect) {
-                        this.sortSelect.value = 'rating-desc';
-                        this.sortSelect.dispatchEvent(new Event('change'));
-                    }
+                    this.showCategoryView(targetCategory, { rating: '4.5', sort: 'rating' });
                 } else if (filter === 'budget') {
-                    this.showCategoryView(targetCategory);
-                    if (this.sortSelect) {
-                        this.sortSelect.value = 'price-asc';
-                        this.sortSelect.dispatchEvent(new Event('change'));
-                    }
+                    const hasUnder499 = categoryProducts.some(p => p.discount_price <= 499);
+                    this.showCategoryView(targetCategory, hasUnder499 ? { priceRange: 'under499', sort: 'low-high' } : { sort: 'low-high' });
                 } else {
-                    this.showCategoryView(targetCategory);
+                    this.showCategoryView(targetCategory, { sort: 'featured' });
                 }
             });
         });
@@ -2735,7 +3790,17 @@ export class ContainerView {
         // Wire universe cards
         panelContainer.querySelectorAll('.hub-universe-card').forEach(card => {
             card.addEventListener('click', () => {
-                this.showCategoryView(targetCategory);
+                const universe = card.dataset.universe || '';
+                if (universe === 'MegaMart Luxe') {
+                    const hasPremium = categoryProducts.some(p => p.discount_price >= 10000);
+                    this.showCategoryView(targetCategory, hasPremium ? { priceRange: 'above10000', sort: 'high-low' } : { sort: 'high-low' });
+                } else if (universe === 'MegaMart FWD') {
+                    this.showCategoryView(targetCategory, { discount: '30', sort: 'discount' });
+                } else if (universe === 'Rising Stars' || universe === 'House of Brands') {
+                    this.showCategoryView(targetCategory, { rating: '4.5', sort: 'rating' });
+                } else {
+                    this.showCategoryView(targetCategory, { sort: 'high-low' });
+                }
             });
         });
     }
@@ -2776,7 +3841,9 @@ export class ContainerView {
             this.closeSubMegaMenu();
             this.selectedFilters.subTypes.clear();
             this.activeSubType = 'All';
+            this.pruneFiltersForSelection(categoryName);
             this.syncSubFilterPillsWithSelection();
+            this.buildDynamicSidebarFilters(categoryName);
             this.applyFiltersAndRender();
         });
         this.categorySubFilterPills.appendChild(allBtn);
@@ -2853,7 +3920,9 @@ export class ContainerView {
                     this.selectedFilters.subTypes.clear();
                     this.selectedFilters.subTypes.add(subType);
                     this.activeSubType = subType;
+                    this.pruneFiltersForSelection(categoryName);
                     this.syncSubFilterPillsWithSelection();
+                    this.buildDynamicSidebarFilters(categoryName);
                     this.applyFiltersAndRender();
                 });
             } else {
@@ -2863,7 +3932,9 @@ export class ContainerView {
                     this.selectedFilters.subTypes.clear();
                     this.selectedFilters.subTypes.add(subType);
                     this.activeSubType = subType;
+                    this.pruneFiltersForSelection(categoryName);
                     this.syncSubFilterPillsWithSelection();
+                    this.buildDynamicSidebarFilters(categoryName);
                     this.applyFiltersAndRender();
                 });
             }
@@ -2923,10 +3994,11 @@ export class ContainerView {
     }
 
     showCategoryView(categoryName, initialFilter = '') {
-        this.currentCategory = categoryName;
+        const resolvedCat = this.resolveCategoryName(categoryName);
+        this.currentCategory = resolvedCat;
         this.setActiveView(this.categoryView);
         
-        if (this.categoryPageTitle) this.categoryPageTitle.textContent = categoryName;
+        if (this.categoryPageTitle) this.categoryPageTitle.textContent = resolvedCat;
         if (this.sortSelect) this.sortSelect.value = 'featured';
         
         // Ensure filter sidebar is closed by default on new category visit
@@ -2938,22 +4010,23 @@ export class ContainerView {
         if (this.categoryFilterToggleBtn) this.categoryFilterToggleBtn.classList.remove('btn-active');
         document.body.style.overflow = '';
         
-        this.updateNavHighlight(categoryName);
+        this.updateNavHighlight(resolvedCat);
 
         // Reset and seed selected filters
         this.selectedFilters = {
             subTypes: new Set(),
+            genders: new Set(),
             brands: new Set(),
             priceRanges: new Set(),
             ratings: new Set(),
             discounts: new Set(),
             searchQuery: ''
         };
+        this.activeSubType = 'All';
 
         if (initialFilter) {
             if (typeof initialFilter === 'string' && initialFilter.trim() !== '') {
-                // If it matches a subType in this category, set subType; otherwise set searchQuery
-                const catItems = this.getItemsForCategory(categoryName);
+                const catItems = this.getItemsForCategory(resolvedCat);
                 const matchingSubType = catItems.find(it => it.subType && it.subType.toLowerCase() === initialFilter.toLowerCase());
                 if (matchingSubType) {
                     this.selectedFilters.subTypes.add(matchingSubType.subType);
@@ -2966,15 +4039,19 @@ export class ContainerView {
                     this.selectedFilters.subTypes.add(initialFilter.subType);
                     this.activeSubType = initialFilter.subType;
                 }
+                if (initialFilter.gender) this.selectedFilters.genders.add(initialFilter.gender.toLowerCase());
                 if (initialFilter.brand) this.selectedFilters.brands.add(initialFilter.brand);
+                if (initialFilter.priceRange) this.selectedFilters.priceRanges.add(initialFilter.priceRange);
+                if (initialFilter.rating) this.selectedFilters.ratings.add(String(initialFilter.rating));
+                if (initialFilter.discount) this.selectedFilters.discounts.add(String(initialFilter.discount));
                 if (initialFilter.query) this.selectedFilters.searchQuery = initialFilter.query;
+                if (initialFilter.sort && this.sortSelect) this.sortSelect.value = initialFilter.sort;
             }
-        } else {
-            this.activeSubType = 'All';
         }
 
-        this.renderSubFilterPills(categoryName);
-        this.buildDynamicSidebarFilters(categoryName);
+        this.renderSubFilterPills(resolvedCat);
+        this.syncSubFilterPillsWithSelection();
+        this.buildDynamicSidebarFilters(resolvedCat);
         this.applyFiltersAndRender();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -4272,11 +5349,7 @@ export class ContainerView {
                 return;
             }
 
-            const lowerQ = q.toLowerCase();
-            const matches = this.data.filter(item => 
-                item.name.toLowerCase().includes(lowerQ) ||
-                (item.type && item.type.toLowerCase().includes(lowerQ))
-            );
+            const matches = this.data.filter(item => this.matchesSearchQuery(item, q));
 
             activeMatches = matches.slice(0, 6);
             selectedIndex = -1;
@@ -4426,13 +5499,6 @@ export class ContainerView {
             });
         }
 
-        if (this.sortSelect) {
-            this.sortSelect.addEventListener('change', (e) => {
-                const currentSearch = this.globalSearchInput?.value || this.mobileSearchInput?.value || '';
-                const searchQuery = this.currentCategory === 'Search Results' ? currentSearch : '';
-                this.renderCategoryProducts(this.currentCategory, searchQuery, e.target.value);
-            });
-        }
     }
 
     setupFilterTags() {
@@ -4442,11 +5508,7 @@ export class ContainerView {
                 filterTags.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 this.activeFilterTag = btn.dataset.filter || 'all';
-
-                const currentSearch = this.globalSearchInput?.value || this.mobileSearchInput?.value || '';
-                const searchQuery = this.currentCategory === 'Search Results' ? currentSearch : '';
-                const currentSort = this.sortSelect?.value || 'featured';
-                this.renderCategoryProducts(this.currentCategory, searchQuery, currentSort);
+                this.applyFiltersAndRender();
             });
         });
     }
@@ -4829,11 +5891,45 @@ export class ContainerView {
 
     normalizeCategoryName(name) { return (name || '').toString().trim().toLowerCase(); }
 
+    resolveCategoryName(name) {
+        const raw = (name || '').toString().trim();
+        const normalized = raw.toLowerCase();
+        if (['all products', 'all', 'search results'].includes(normalized)) return raw || 'All Products';
+        const aliasMap = {
+            'fresh vegetables': 'Dairy, Bread & Eggs',
+            'fresh fruits': 'Dairy, Bread & Eggs',
+            'kitchen': 'Home & Kitchen',
+            'household': 'House Hold'
+        };
+        if (aliasMap[normalized]) return aliasMap[normalized];
+        const exact = this.data.find(it => this.normalizeCategoryName(it.type) === normalized);
+        return exact ? exact.type : raw;
+    }
+
     getItemsForCategory(categoryName) {
-        const normalized = this.normalizeCategoryName(categoryName);
+        const resolved = this.resolveCategoryName(categoryName);
+        const normalized = this.normalizeCategoryName(resolved);
         if (['all products', 'all', 'search results'].includes(normalized)) return [...this.data];
-        const items = this.data.filter(item => this.normalizeCategoryName(item.type) === normalized);
-        return items.length ? items : [...this.data];
+        return this.data.filter(item => this.normalizeCategoryName(item.type) === normalized);
+    }
+
+    pruneFiltersForSelection(categoryName) {
+        const catItems = this.getItemsForCategory(categoryName);
+        const scoped = this.selectedFilters.subTypes.size > 0
+            ? catItems.filter(it => this.selectedFilters.subTypes.has(it.subType))
+            : catItems;
+        const validBrands = new Set(scoped.map(it => it.brand).filter(Boolean));
+        const validGenders = new Set(scoped.map(it => (it.gender || '').toLowerCase()).filter(Boolean));
+        if (this.selectedFilters.brands.size > 0) {
+            for (const b of [...this.selectedFilters.brands]) {
+                if (!validBrands.has(b)) this.selectedFilters.brands.delete(b);
+            }
+        }
+        if (this.selectedFilters.genders && this.selectedFilters.genders.size > 0) {
+            for (const g of [...this.selectedFilters.genders]) {
+                if (!validGenders.has(g)) this.selectedFilters.genders.delete(g);
+            }
+        }
     }
 
     // ================= LOCALSTORAGE PERSISTENCE =================
@@ -5647,24 +6743,27 @@ export class ContainerView {
 
                 this.closeSubMegaMenu();
 
-                // If user clicked while viewing another view, switch to target category first
-                if (cat && this.currentCategory !== cat) {
-                    this.showCategoryView(cat);
+                const targetCat = this.resolveCategoryName(cat || this.currentCategory);
+                if (targetCat && this.currentCategory !== targetCat) {
+                    this.showCategoryView(targetCat, { subType, brand, query });
+                } else {
+                    this.selectedFilters.subTypes.clear();
+                    this.selectedFilters.genders.clear();
+                    this.selectedFilters.brands.clear();
+                    this.selectedFilters.priceRanges.clear();
+                    this.selectedFilters.ratings.clear();
+                    this.selectedFilters.discounts.clear();
+                    this.selectedFilters.searchQuery = '';
+                    this.activeSubType = subType || 'All';
+
+                    if (subType) this.selectedFilters.subTypes.add(subType);
+                    if (brand) this.selectedFilters.brands.add(brand);
+                    if (query) this.selectedFilters.searchQuery = query;
+
+                    this.syncSubFilterPillsWithSelection();
+                    this.buildDynamicSidebarFilters(targetCat);
+                    this.applyFiltersAndRender();
                 }
-
-                this.selectedFilters.subTypes.clear();
-                this.selectedFilters.brands.clear();
-                this.selectedFilters.searchQuery = '';
-
-                if (subType) {
-                    this.selectedFilters.subTypes.add(subType);
-                    this.activeSubType = subType;
-                }
-                if (brand) this.selectedFilters.brands.add(brand);
-                if (query) this.selectedFilters.searchQuery = query;
-
-                this.syncSubFilterPillsWithSelection();
-                this.applyFiltersAndRender();
 
                 const grid = document.getElementById('categoryProductsGrid');
                 if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -5818,11 +6917,7 @@ export class ContainerView {
 
         footerOffersLink?.addEventListener('click', (e) => {
             e.preventDefault();
-            this.showCategoryView('All Products');
-            setTimeout(() => {
-                const flashSale = document.getElementById('flashSaleBanner');
-                if (flashSale) flashSale.scrollIntoView({ behavior: 'smooth' });
-            }, 100);
+            this.showCategoryView('All Products', { discount: '30', sort: 'discount' });
         });
 
         contactUsFooterBtn?.addEventListener('click', (e) => {
@@ -5916,7 +7011,12 @@ export class ContainerView {
         const allItems = this.getItemsForCategory(categoryName);
         if (!allItems.length) return;
 
-        // 1. Gather SubTypes
+        // Scope Gender / Brand / Price facets to currently selected subTypes so cross-gender brands disappear
+        const scopedItems = this.selectedFilters.subTypes.size > 0
+            ? allItems.filter(it => this.selectedFilters.subTypes.has(it.subType))
+            : allItems;
+
+        // 1. Gather SubTypes (always from full category so user can toggle between them)
         const subTypeCounts = {};
         allItems.forEach(it => {
             if (it.subType) {
@@ -5925,17 +7025,30 @@ export class ContainerView {
         });
         const subTypes = Object.entries(subTypeCounts);
 
-        // 2. Gather Brands
+        // 2. Gather Genders from scoped items
+        const genderCounts = {};
+        scopedItems.forEach(it => {
+            if (it.gender) {
+                const gk = it.gender.toLowerCase().trim();
+                genderCounts[gk] = (genderCounts[gk] || 0) + 1;
+            }
+        });
+        const genderOrder = ['men', 'women', 'boys', 'girls', 'unisex'];
+        const genderLabels = { men: 'Men', women: 'Women', boys: 'Boys / Kids', girls: 'Girls', unisex: 'Unisex' };
+        const genders = genderOrder.filter(g => genderCounts[g] > 0).map(g => [g, genderCounts[g]]);
+
+        // 3. Gather Brands from scoped items
         const brandCounts = {};
-        allItems.forEach(it => {
+        scopedItems.forEach(it => {
             if (it.brand) {
                 brandCounts[it.brand] = (brandCounts[it.brand] || 0) + 1;
             }
         });
         const brands = Object.entries(brandCounts).sort((a,b) => b[1] - a[1]);
 
-        // 3. Price Brackets
+        // 4. Price Brackets
         const priceRanges = [
+            { id: 'under99', label: 'Under ₹99', min: 0, max: 99 },
             { id: 'under499', label: 'Under ₹499', min: 0, max: 499 },
             { id: '500-999', label: '₹500 - ₹999', min: 500, max: 999 },
             { id: '1000-2499', label: '₹1,000 - ₹2,499', min: 1000, max: 2499 },
@@ -5944,17 +7057,17 @@ export class ContainerView {
         ];
         const priceCounts = {};
         priceRanges.forEach(r => {
-            priceCounts[r.id] = allItems.filter(it => it.discount_price >= r.min && it.discount_price <= r.max).length;
+            priceCounts[r.id] = scopedItems.filter(it => it.discount_price >= r.min && it.discount_price <= r.max).length;
         });
 
-        // 4. Customer Ratings
+        // 5. Customer Ratings
         const ratingOptions = [
             { id: '4.5', label: '4.5★ & Above', min: 4.5 },
             { id: '4.0', label: '4.0★ & Above', min: 4.0 },
             { id: '3.5', label: '3.5★ & Above', min: 3.5 }
         ];
 
-        // 5. Discounts
+        // 6. Discounts
         const discountOptions = [
             { id: '50', label: '50% or more', min: 0.50 },
             { id: '30', label: '30% or more', min: 0.30 },
@@ -5982,6 +7095,31 @@ export class ContainerView {
                         <input type="checkbox" data-group="subTypes" value="${st}" ${checked}>
                         <span class="custom-checkbox"></span>
                         <span class="option-label">${st}</span>
+                        <span class="option-count">${cnt}</span>
+                    </label>
+                `;
+            });
+            html += `</div></div></div>`;
+        }
+
+        // Gender Section (shown whenever current category/subType has gendered items)
+        if (genders.length > 1 || (this.selectedFilters.genders && this.selectedFilters.genders.size > 0)) {
+            html += `
+                <div class="sidebar-filter-group expanded" data-group="genders">
+                    <button type="button" class="filter-group-header">
+                        <span class="group-title">Gender / Suitable For</span>
+                        <i data-lucide="chevron-down" class="group-chevron"></i>
+                    </button>
+                    <div class="filter-group-content">
+                        <div class="filter-options-list">
+            `;
+            genders.forEach(([gk, cnt]) => {
+                const checked = this.selectedFilters.genders?.has(gk) ? 'checked' : '';
+                html += `
+                    <label class="filter-option-item">
+                        <input type="checkbox" data-group="genders" value="${gk}" ${checked}>
+                        <span class="custom-checkbox"></span>
+                        <span class="option-label">${genderLabels[gk] || gk}</span>
                         <span class="option-count">${cnt}</span>
                     </label>
                 `;
@@ -6031,8 +7169,10 @@ export class ContainerView {
         `;
         priceRanges.forEach(r => {
             const cnt = priceCounts[r.id] || 0;
-            if (cnt > 0) {
-                const checked = this.selectedFilters.priceRanges.has(r.id) ? 'checked' : '';
+            const isSelected = this.selectedFilters.priceRanges.has(r.id);
+            if ((r.id === 'under99' && !isSelected && cnt === scopedItems.length)) return;
+            if (cnt > 0 || isSelected) {
+                const checked = isSelected ? 'checked' : '';
                 html += `
                     <label class="filter-option-item">
                         <input type="checkbox" data-group="priceRanges" value="${r.id}" ${checked}>
@@ -6129,7 +7269,6 @@ export class ContainerView {
                     this.selectedFilters[group].delete(val);
                 }
 
-                // If subType changed, sync activeSubType and subFilterPills
                 if (group === 'subTypes') {
                     if (this.selectedFilters.subTypes.size === 1) {
                         this.activeSubType = [...this.selectedFilters.subTypes][0];
@@ -6138,7 +7277,9 @@ export class ContainerView {
                     } else {
                         this.activeSubType = 'Multiple';
                     }
+                    this.pruneFiltersForSelection(this.currentCategory);
                     this.syncSubFilterPillsWithSelection();
+                    this.buildDynamicSidebarFilters(this.currentCategory);
                 }
 
                 this.applyFiltersAndRender();
@@ -6172,44 +7313,28 @@ export class ContainerView {
         let items = this.getItemsForCategory(this.currentCategory);
         const totalCategoryCount = items.length;
 
-        // 1. SubType filter (with intelligent fallback for mega-menu cross-category queries)
+        // 1. Strict SubType filter (never drops subType to bleed cross-gender items!)
         if (this.selectedFilters.subTypes.size > 0) {
-            const subTypeFiltered = items.filter(it => this.selectedFilters.subTypes.has(it.subType));
-            // Check if combining subType with active brand/searchQuery yields at least 1 match
-            const hasQuery = Boolean(this.selectedFilters.searchQuery && this.selectedFilters.searchQuery.trim() !== '');
-            const hasBrands = this.selectedFilters.brands.size > 0;
-            if (hasQuery || hasBrands) {
-                const q = hasQuery ? this.selectedFilters.searchQuery.toLowerCase().trim() : '';
-                const wouldMatch = subTypeFiltered.filter(it => {
-                    const brandOk = !hasBrands || this.selectedFilters.brands.has(it.brand);
-                    const queryOk = !hasQuery || (
-                        it.name.toLowerCase().includes(q) ||
-                        (it.brand && it.brand.toLowerCase().includes(q)) ||
-                        (it.subType && it.subType.toLowerCase().includes(q))
-                    );
-                    return brandOk && queryOk;
-                });
-
-                if (wouldMatch.length > 0) {
-                    items = subTypeFiltered;
-                }
-                // If 0 matches inside subType, keep all category items so brand/query search finds them!
-            } else {
-                items = subTypeFiltered;
-            }
+            items = items.filter(it => this.selectedFilters.subTypes.has(it.subType));
         }
 
-        // 2. Brand filter
+        // 2. Strict Gender filter
+        if (this.selectedFilters.genders && this.selectedFilters.genders.size > 0) {
+            items = items.filter(it => [...this.selectedFilters.genders].some(g => this.matchesGenderFilter(it, g)));
+        }
+
+        // 3. Brand filter
         if (this.selectedFilters.brands.size > 0) {
             items = items.filter(it => this.selectedFilters.brands.has(it.brand));
         }
 
-        // 3. Price Ranges filter
+        // 4. Price Ranges filter
         if (this.selectedFilters.priceRanges.size > 0) {
             items = items.filter(it => {
                 const p = it.discount_price;
                 for (const range of this.selectedFilters.priceRanges) {
-                    if (range === 'under499' && p < 500) return true;
+                    if (range === 'under99' && p <= 99) return true;
+                    if (range === 'under499' && p <= 499) return true;
                     if (range === '500-999' && p >= 500 && p <= 999) return true;
                     if (range === '1000-2499' && p >= 1000 && p <= 2499) return true;
                     if (range === '2500-9999' && p >= 2500 && p <= 9999) return true;
@@ -6219,7 +7344,7 @@ export class ContainerView {
             });
         }
 
-        // 4. Rating filter
+        // 5. Rating filter
         if (this.selectedFilters.ratings.size > 0) {
             const minRatingThreshold = Math.min(...[...this.selectedFilters.ratings].map(Number));
             items = items.filter(it => {
@@ -6228,7 +7353,7 @@ export class ContainerView {
             });
         }
 
-        // 5. Discount filter
+        // 6. Discount filter
         if (this.selectedFilters.discounts.size > 0) {
             const minDiscThreshold = Math.min(...[...this.selectedFilters.discounts].map(Number)) / 100;
             items = items.filter(it => {
@@ -6237,18 +7362,12 @@ export class ContainerView {
             });
         }
 
-        // 6. Search Query
+        // 7. Word-boundary Search Query (supports '|' OR syntax from Mega Menu)
         if (this.selectedFilters.searchQuery && this.selectedFilters.searchQuery.trim() !== '') {
-            const q = this.selectedFilters.searchQuery.toLowerCase().trim();
-            items = items.filter(it => 
-                it.name.toLowerCase().includes(q) ||
-                (it.brand && it.brand.toLowerCase().includes(q)) ||
-                (it.subType && it.subType.toLowerCase().includes(q)) ||
-                (it.type && it.type.toLowerCase().includes(q))
-            );
+            items = items.filter(it => this.matchesSearchQuery(it, this.selectedFilters.searchQuery));
         }
 
-        // 7. Apply Sorting
+        // 8. Apply Sorting
         const sortBy = this.sortSelect ? this.sortSelect.value : 'featured';
         if (sortBy === 'low-high') {
             items.sort((a,b) => a.discount_price - b.discount_price);
@@ -6263,13 +7382,13 @@ export class ContainerView {
         } else if (sortBy === 'rating') {
             items.sort((a,b) => parseFloat(this.getProductRating(b).score) - parseFloat(this.getProductRating(a).score));
         } else {
-            // Featured
             items.sort((a,b) => (b.price - b.discount_price) - (a.price - a.discount_price));
         }
 
-        // 8. Update Counts
+        // 9. Update Counts
         const activeCount = 
             this.selectedFilters.subTypes.size + 
+            (this.selectedFilters.genders ? this.selectedFilters.genders.size : 0) +
             this.selectedFilters.brands.size + 
             this.selectedFilters.priceRanges.size + 
             this.selectedFilters.ratings.size + 
@@ -6292,10 +7411,10 @@ export class ContainerView {
             this.filterCountBadge.style.display = activeCount > 0 ? 'inline-flex' : 'none';
         }
 
-        // 9. Render Active Filter Chips
+        // 10. Render Active Filter Chips
         this.renderActiveFilterChips();
 
-        // 10. Render Product Grid / Empty State
+        // 11. Render Product Grid / Empty State
         if (items.length === 0) {
             this.categoryProductsGrid.style.display = 'none';
             if (this.filterEmptyState) this.filterEmptyState.style.display = 'block';
@@ -6318,10 +7437,15 @@ export class ContainerView {
         if (!this.activeFilterChipsRow || !this.activeChipsList) return;
 
         const chips = [];
+        const genderDisplay = { men: 'Men', women: 'Women', boys: 'Boys / Kids', girls: 'Girls', unisex: 'Unisex' };
         this.selectedFilters.subTypes.forEach(v => chips.push({ group: 'subTypes', value: v, label: v }));
+        if (this.selectedFilters.genders) {
+            this.selectedFilters.genders.forEach(v => chips.push({ group: 'genders', value: v, label: `Gender: ${genderDisplay[v] || v}` }));
+        }
         this.selectedFilters.brands.forEach(v => chips.push({ group: 'brands', value: v, label: `Brand: ${v}` }));
         this.selectedFilters.priceRanges.forEach(v => {
             const labelMap = {
+                'under99': 'Under ₹99',
                 'under499': 'Under ₹499',
                 '500-999': '₹500 - ₹999',
                 '1000-2499': '₹1,000 - ₹2,499',
@@ -6354,7 +7478,6 @@ export class ContainerView {
 
         if (window.lucide) lucide.createIcons();
 
-        // Delegate chip removal
         this.activeChipsList.querySelectorAll('.chip-remove-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -6374,7 +7497,9 @@ export class ContainerView {
                     } else if (this.selectedFilters.subTypes.size === 0) {
                         this.activeSubType = 'All';
                     }
+                    this.pruneFiltersForSelection(this.currentCategory);
                     this.syncSubFilterPillsWithSelection();
+                    this.buildDynamicSidebarFilters(this.currentCategory);
                 }
 
                 this.applyFiltersAndRender();
@@ -6384,6 +7509,7 @@ export class ContainerView {
 
     clearAllCategoryFilters() {
         this.selectedFilters.subTypes.clear();
+        if (this.selectedFilters.genders) this.selectedFilters.genders.clear();
         this.selectedFilters.brands.clear();
         this.selectedFilters.priceRanges.clear();
         this.selectedFilters.ratings.clear();
@@ -6391,14 +7517,8 @@ export class ContainerView {
         this.selectedFilters.searchQuery = '';
         this.activeSubType = 'All';
 
-        if (this.sidebarFilterSections) {
-            this.sidebarFilterSections.querySelectorAll('input[type="checkbox"]').forEach(chk => chk.checked = false);
-            const brandSearch = this.sidebarFilterSections.querySelector('.brand-search-input');
-            if (brandSearch) brandSearch.value = '';
-            this.sidebarFilterSections.querySelectorAll('.brand-option-item').forEach(it => it.style.display = 'flex');
-        }
-
         this.syncSubFilterPillsWithSelection();
+        this.buildDynamicSidebarFilters(this.currentCategory);
         this.applyFiltersAndRender();
     }
 
@@ -6729,9 +7849,7 @@ export class ContainerView {
                 if (target === 'For You') {
                     this.showHomeView();
                 } else if (target === 'Top Offers') {
-                    this.showCategoryView('All Products');
-                    const flashSale = document.getElementById('flashSaleBanner');
-                    if (flashSale) flashSale.scrollIntoView({ behavior: 'smooth' });
+                    this.showCategoryView('All Products', { discount: '30', sort: 'discount' });
                 } else if (target === 'All Categories' || tab.id === 'allCategoriesHubBtn') {
                     this.showCategoriesHubView();
                 } else {
@@ -6840,7 +7958,10 @@ export class ContainerView {
 
         const electronics = this.controller.filterItems('Electronics & Gadgets').slice(0, 4);
         const fashion = this.controller.filterItems('Fashion & Apparel').slice(0, 4);
-        const budget = this.data.filter(i => i.discount_price <= 199).slice(0, 4);
+        const budget = this.data
+            .filter(i => i.discount_price <= 99)
+            .sort((a, b) => a.discount_price - b.discount_price)
+            .slice(0, 4);
         const allItems = this.data.slice(0, 16);
         const topSaver = fashion.length ? fashion : allItems.slice(0, 4);
 
@@ -6873,7 +7994,12 @@ export class ContainerView {
         document.querySelectorAll('.flipkart-deal-cards-section .deal-view-all').forEach(btn => {
             btn.addEventListener('click', () => {
                 const cat = btn.dataset.category || 'All Products';
-                this.showCategoryView(cat);
+                const preset = btn.dataset.preset || '';
+                if (preset === 'under99') {
+                    this.showCategoryView(cat, { priceRange: 'under99', sort: 'low-high' });
+                } else {
+                    this.showCategoryView(cat);
+                }
             });
         });
     }
@@ -6882,23 +8008,23 @@ export class ContainerView {
         const farmTrack = document.getElementById('railFarmFreshTrack');
         const pantryTrack = document.getElementById('railPantryKitchenTrack');
 
-        // Farm Fresh Items (Fruits + Vegetables)
-        const fruits = (this.controller && typeof this.controller.filterItems === 'function') 
-            ? this.controller.filterItems('Fresh Fruits') 
-            : this.data.filter(i => i.type === 'Fresh Fruits');
-        const veggies = (this.controller && typeof this.controller.filterItems === 'function')
-            ? this.controller.filterItems('Fresh Vegetables')
-            : this.data.filter(i => i.type === 'Fresh Vegetables');
-        const farmItems = [...(fruits || []), ...(veggies || [])].slice(0, 10);
+        // Daily Staples & Fresh Dairy Items (exact catalog categories)
+        const staples = (this.controller && typeof this.controller.filterItems === 'function')
+            ? this.controller.filterItems('Staples, Atta & Oil')
+            : this.data.filter(i => i.type === 'Staples, Atta & Oil');
+        const dairy = (this.controller && typeof this.controller.filterItems === 'function')
+            ? this.controller.filterItems('Dairy, Bread & Eggs')
+            : this.data.filter(i => i.type === 'Dairy, Bread & Eggs');
+        const farmItems = [...(dairy || []).slice(0, 5), ...(staples || []).slice(0, 5)];
 
-        // Pantry & Kitchen Items
-        const kitchen = (this.controller && typeof this.controller.filterItems === 'function')
-            ? this.controller.filterItems('Kitchen')
-            : this.data.filter(i => i.type === 'Kitchen');
+        // Home & Kitchen + Household Items
+        const homeKitchen = (this.controller && typeof this.controller.filterItems === 'function')
+            ? this.controller.filterItems('Home & Kitchen')
+            : this.data.filter(i => i.type === 'Home & Kitchen');
         const household = (this.controller && typeof this.controller.filterItems === 'function')
             ? this.controller.filterItems('House Hold')
             : this.data.filter(i => i.type === 'House Hold');
-        const pantryItems = [...(kitchen || []), ...(household || [])].slice(0, 10);
+        const pantryItems = [...(homeKitchen || []).slice(0, 6), ...(household || []).slice(0, 4)];
 
         const ribbonThemes = ['ribbon-red', 'ribbon-amber', 'ribbon-green'];
         const ribbonBadges = ['Min. 40% Off', 'Crazy Deal', 'Special Offer', 'Top Saver', 'Under ₹99', 'Best Seller', 'Extra 15% Off'];

@@ -17,7 +17,7 @@ export const Model = [
         "stock": 15,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "17% OFF",
         "megaCoins": 500,
@@ -422,7 +422,7 @@ export const Model = [
         "stock": 60,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1598331668826-20cecc596b86?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "69% OFF",
         "megaCoins": 80,
@@ -447,7 +447,7 @@ export const Model = [
         "stock": 15,
         "maxPerOrder": 1,
         "countryoforigin": "Japan",
-        "src": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "20% OFF",
         "megaCoins": 250,
@@ -572,7 +572,7 @@ export const Model = [
         "stock": 35,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1631867675167-90a456a90863?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "25% OFF",
         "megaCoins": 70,
@@ -722,7 +722,7 @@ export const Model = [
         "stock": 90,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "70% OFF",
         "megaCoins": 45,
@@ -747,7 +747,7 @@ export const Model = [
         "stock": 50,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1517502884422-41eaead166d4?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "75% OFF",
         "megaCoins": 120,
@@ -772,7 +772,7 @@ export const Model = [
         "stock": 85,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "77% OFF",
         "megaCoins": 40,
@@ -797,7 +797,7 @@ export const Model = [
         "stock": 100,
         "maxPerOrder": 5,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1510017803434-a899398421b3?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "81% OFF",
         "megaCoins": 45,
@@ -822,7 +822,7 @@ export const Model = [
         "stock": 25,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "33% OFF",
         "megaCoins": 180,
@@ -1809,7 +1809,7 @@ export const Model = [
         "stock": 65,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "36% OFF",
         "megaCoins": 35,
@@ -1835,7 +1835,7 @@ export const Model = [
         "stock": 40,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-denim-jeans.jpg",
         "isFlashDeal": true,
         "flashDiscount": "39% OFF",
         "megaCoins": 60,
@@ -1887,7 +1887,7 @@ export const Model = [
         "stock": 70,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "50% OFF",
         "megaCoins": 30,
@@ -2121,7 +2121,7 @@ export const Model = [
         "stock": 30,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "48% OFF",
         "megaCoins": 50,
@@ -2147,7 +2147,7 @@ export const Model = [
         "stock": 25,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "34% OFF",
         "megaCoins": 80,
@@ -2173,7 +2173,7 @@ export const Model = [
         "stock": 40,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "53% OFF",
         "megaCoins": 40,
@@ -2210,7 +2210,7 @@ export const Model = [
                 "discount_price": 6995
             }
         ],
-        "gender": "unisex"
+        "gender": "men"
     },
     {
         "id": "fsh-casio-edifice",
@@ -2225,7 +2225,7 @@ export const Model = [
         "stock": 20,
         "maxPerOrder": 1,
         "countryoforigin": "Japan",
-        "src": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500&auto=format&fit=crop&q=80&sig=fsh-casio-edifice",
+        "src": "/images/products/watch-casio-edifice.jpg",
         "isFlashDeal": false,
         "flashDiscount": "25% OFF",
         "megaCoins": 200,
@@ -2236,7 +2236,7 @@ export const Model = [
                 "discount_price": 11245
             }
         ],
-        "gender": "unisex"
+        "gender": "men"
     },
     {
         "id": "fsh-casio-vintage-digital",
@@ -2251,7 +2251,7 @@ export const Model = [
         "stock": 40,
         "maxPerOrder": 2,
         "countryoforigin": "Japan",
-        "src": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&auto=format&fit=crop&q=80&sig=fsh-casio-vintage-digital",
+        "src": "/images/products/watch-casio-vintage.jpg",
         "isFlashDeal": true,
         "flashDiscount": "24% OFF",
         "megaCoins": 80,
@@ -2329,7 +2329,7 @@ export const Model = [
         "stock": 25,
         "maxPerOrder": 2,
         "countryoforigin": "Italy",
-        "src": "https://images.unsplash.com/photo-1508296695146-257a814070b4?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "34% OFF",
         "megaCoins": 110,
@@ -2380,7 +2380,7 @@ export const Model = [
         "stock": 50,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1544816155-12df9643f363?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "34% OFF",
         "megaCoins": 50,
@@ -2405,7 +2405,7 @@ export const Model = [
         "stock": 30,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1585515320310-259814833e62?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "50% OFF",
         "megaCoins": 90,
@@ -2480,7 +2480,7 @@ export const Model = [
         "stock": 25,
         "maxPerOrder": 1,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=500&auto=format&fit=crop&q=80&sig=hm-bajaj-instant-geyser",
+        "src": "https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "34% OFF",
         "megaCoins": 90,
@@ -2530,7 +2530,7 @@ export const Model = [
         "stock": 15,
         "maxPerOrder": 1,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "28% OFF",
         "megaCoins": 300,
@@ -2555,7 +2555,7 @@ export const Model = [
         "stock": 35,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "22% OFF",
         "megaCoins": 100,
@@ -2580,7 +2580,7 @@ export const Model = [
         "stock": 55,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1585515320310-259814833e62?w=500&auto=format&fit=crop&q=80&sig=hm-prestige-pressure-cooker",
+        "src": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "24% OFF",
         "megaCoins": 60,
@@ -2630,7 +2630,7 @@ export const Model = [
         "stock": 40,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=500&auto=format&fit=crop&q=80&sig=hm-vinod-steel-kadai",
+        "src": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "27% OFF",
         "megaCoins": 50,
@@ -2655,7 +2655,7 @@ export const Model = [
         "stock": 60,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "38% OFF",
         "megaCoins": 25,
@@ -2680,7 +2680,7 @@ export const Model = [
         "stock": 50,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1585515320310-259814833e62?w=500&auto=format&fit=crop&q=80&sig=hm-butterfly-fry-pan",
+        "src": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "41% OFF",
         "megaCoins": 20,
@@ -2730,7 +2730,7 @@ export const Model = [
         "stock": 80,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1534483509719-3feaee7c30da?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "40% OFF",
         "megaCoins": 25,
@@ -2755,7 +2755,7 @@ export const Model = [
         "stock": 70,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1544816155-12df9643f363?w=500&auto=format&fit=crop&q=80&sig=hm-tupperware-aquasafe",
+        "src": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "27% OFF",
         "megaCoins": 30,
@@ -2955,7 +2955,7 @@ export const Model = [
         "stock": 60,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1621607512214-68297480165e?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "32% OFF",
         "megaCoins": 50,
@@ -2965,7 +2965,8 @@ export const Model = [
                 "price": 2195,
                 "discount_price": 1499
             }
-        ]
+        ],
+        "gender": "men"
     },
     {
         "id": "bty-bombay-shaving-kit",
@@ -2990,7 +2991,8 @@ export const Model = [
                 "price": 1495,
                 "discount_price": 899
             }
-        ]
+        ],
+        "gender": "men"
     },
     {
         "id": "bty-vega-hair-dryer",
@@ -3015,7 +3017,8 @@ export const Model = [
                 "price": 2499,
                 "discount_price": 1599
             }
-        ]
+        ],
+        "gender": "women"
     },
     {
         "id": "bty-syska-trimmer",
@@ -3040,7 +3043,8 @@ export const Model = [
                 "price": 1799,
                 "discount_price": 1099
             }
-        ]
+        ],
+        "gender": "men"
     },
     {
         "id": "bty-gillette-mach3",
@@ -3065,7 +3069,8 @@ export const Model = [
                 "price": 999,
                 "discount_price": 749
             }
-        ]
+        ],
+        "gender": "men"
     },
     {
         "id": "bty-loreal-total-repair-shampoo",
@@ -3190,7 +3195,8 @@ export const Model = [
                 "price": 600,
                 "discount_price": 449
             }
-        ]
+        ],
+        "gender": "women"
     },
     {
         "id": "bty-garnier-hair-color",
@@ -3240,7 +3246,8 @@ export const Model = [
                 "price": 475,
                 "discount_price": 335
             }
-        ]
+        ],
+        "gender": "women"
     },
     {
         "id": "bty-nivea-men-charcoal-facewash",
@@ -3265,7 +3272,8 @@ export const Model = [
                 "price": 225,
                 "discount_price": 169
             }
-        ]
+        ],
+        "gender": "men"
     },
     {
         "id": "bty-garnier-vitamin-c-serum",
@@ -3290,7 +3298,8 @@ export const Model = [
                 "price": 649,
                 "discount_price": 455
             }
-        ]
+        ],
+        "gender": "women"
     },
     {
         "id": "bty-cetaphil-cleanser",
@@ -3390,7 +3399,8 @@ export const Model = [
                 "price": 210,
                 "discount_price": 155
             }
-        ]
+        ],
+        "gender": "women"
     },
     {
         "id": "bty-yardley-perfume-gentleman",
@@ -3415,7 +3425,8 @@ export const Model = [
                 "price": 899,
                 "discount_price": 549
             }
-        ]
+        ],
+        "gender": "men"
     },
     {
         "id": "bty-beardo-godfather-perfume",
@@ -3430,7 +3441,7 @@ export const Model = [
         "stock": 80,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "42% OFF",
         "megaCoins": 30,
@@ -3440,7 +3451,8 @@ export const Model = [
                 "price": 1200,
                 "discount_price": 699
             }
-        ]
+        ],
+        "gender": "men"
     },
     {
         "id": "bty-dettol-handwash-refill",
@@ -3455,7 +3467,7 @@ export const Model = [
         "stock": 120,
         "maxPerOrder": 5,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80&sig=bty-dettol-handwash-refill",
+        "src": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "26% OFF",
         "megaCoins": 18,
@@ -3480,7 +3492,7 @@ export const Model = [
         "stock": 90,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "35% OFF",
         "megaCoins": 25,
@@ -3490,7 +3502,8 @@ export const Model = [
                 "price": 699,
                 "discount_price": 449
             }
-        ]
+        ],
+        "gender": "men"
     },
     {
         "id": "bty-dove-bathing-bar",
@@ -3515,7 +3528,8 @@ export const Model = [
                 "price": 380,
                 "discount_price": 299
             }
-        ]
+        ],
+        "gender": "women"
     },
     {
         "id": "bty-fogg-scent-intensio",
@@ -5860,7 +5874,7 @@ export const Model = [
         "stock": 100,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80&sig=hh-lizol-disinfectant-floor-cleaner",
+        "src": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "18% OFF",
         "megaCoins": 25,
@@ -5885,7 +5899,7 @@ export const Model = [
         "stock": 160,
         "maxPerOrder": 6,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80&sig=hh-harpic-power-plus",
+        "src": "https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "19% OFF",
         "megaCoins": 15,
@@ -5910,7 +5924,7 @@ export const Model = [
         "stock": 170,
         "maxPerOrder": 6,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "18% OFF",
         "megaCoins": 12,
@@ -5935,7 +5949,7 @@ export const Model = [
         "stock": 150,
         "maxPerOrder": 6,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80&sig=hh-pril-dishwash-liquid",
+        "src": "https://images.unsplash.com/photo-1585421514738-01798e348b17?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "19% OFF",
         "megaCoins": 10,
@@ -5960,7 +5974,7 @@ export const Model = [
         "stock": 180,
         "maxPerOrder": 6,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "16% OFF",
         "megaCoins": 8,
@@ -5985,7 +5999,7 @@ export const Model = [
         "stock": 130,
         "maxPerOrder": 5,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80&sig=hh-dettol-disinfectant-spray",
+        "src": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "18% OFF",
         "megaCoins": 15,
@@ -6035,7 +6049,7 @@ export const Model = [
         "stock": 140,
         "maxPerOrder": 6,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=500&auto=format&fit=crop&q=80&sig=hh-odonil-room-freshener",
+        "src": "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "19% OFF",
         "megaCoins": 10,
@@ -6060,7 +6074,7 @@ export const Model = [
         "stock": 130,
         "maxPerOrder": 5,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80&sig=hh-goodknight-gold-flash",
+        "src": "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "20% OFF",
         "megaCoins": 15,
@@ -6085,7 +6099,7 @@ export const Model = [
         "stock": 150,
         "maxPerOrder": 6,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80&sig=hh-allout-ultra-refills",
+        "src": "https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "16% OFF",
         "megaCoins": 18,
@@ -6110,7 +6124,7 @@ export const Model = [
         "stock": 120,
         "maxPerOrder": 5,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80&sig=hh-hit-mosquito-spray",
+        "src": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "17% OFF",
         "megaCoins": 22,
@@ -6160,7 +6174,7 @@ export const Model = [
         "stock": 200,
         "maxPerOrder": 8,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "27% OFF",
         "megaCoins": 8,
@@ -6210,7 +6224,7 @@ export const Model = [
         "stock": 12,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-sherwani-maroon.jpg",
         "isFlashDeal": true,
         "flashDiscount": "31% OFF",
         "megaCoins": 350,
@@ -6256,7 +6270,7 @@ export const Model = [
         "stock": 9,
         "maxPerOrder": 1,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-tuxedo-royal.jpg",
         "isFlashDeal": false,
         "megaCoins": 400,
         "variants": [
@@ -6438,7 +6452,7 @@ export const Model = [
         "stock": 25,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-kurta-mustard.jpg",
         "isFlashDeal": true,
         "flashDiscount": "40% OFF",
         "megaCoins": 120,
@@ -6484,7 +6498,7 @@ export const Model = [
         "stock": 30,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-kurta-navy.jpg",
         "isFlashDeal": false,
         "megaCoins": 90,
         "variants": [
@@ -6529,7 +6543,7 @@ export const Model = [
         "stock": 35,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-kurta-white.jpg",
         "isFlashDeal": false,
         "megaCoins": 80,
         "variants": [
@@ -6574,7 +6588,7 @@ export const Model = [
         "stock": 40,
         "maxPerOrder": 5,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-sherwani-maroon.jpg",
         "isFlashDeal": true,
         "flashDiscount": "40% OFF",
         "megaCoins": 60,
@@ -6620,7 +6634,7 @@ export const Model = [
         "stock": 28,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-kurta-navy.jpg",
         "isFlashDeal": false,
         "megaCoins": 70,
         "variants": [
@@ -6892,7 +6906,7 @@ export const Model = [
         "stock": 35,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-dhoti-ivory.jpg",
         "isFlashDeal": true,
         "flashDiscount": "35% OFF",
         "megaCoins": 60,
@@ -6938,7 +6952,7 @@ export const Model = [
         "stock": 35,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-dhoti-ivory.jpg",
         "isFlashDeal": false,
         "flashDiscount": "33% OFF",
         "megaCoins": 50,
@@ -6984,7 +6998,7 @@ export const Model = [
         "stock": 20,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-dhoti-ivory.jpg",
         "isFlashDeal": true,
         "flashDiscount": "33% OFF",
         "megaCoins": 80,
@@ -7030,7 +7044,7 @@ export const Model = [
         "stock": 45,
         "maxPerOrder": 5,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-dhoti-ivory.jpg",
         "isFlashDeal": false,
         "flashDiscount": "38% OFF",
         "megaCoins": 40,
@@ -7076,7 +7090,7 @@ export const Model = [
         "stock": 30,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-dhoti-ivory.jpg",
         "isFlashDeal": true,
         "flashDiscount": "33% OFF",
         "megaCoins": 55,
@@ -7122,7 +7136,7 @@ export const Model = [
         "stock": 35,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-denim-jeans.jpg",
         "isFlashDeal": false,
         "megaCoins": 110,
         "variants": [
@@ -7304,7 +7318,7 @@ export const Model = [
         "stock": 60,
         "maxPerOrder": 5,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "40% OFF",
         "megaCoins": 40,
@@ -7578,7 +7592,7 @@ export const Model = [
         "stock": 35,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-hoodie-grey.jpg",
         "isFlashDeal": true,
         "flashDiscount": "37% OFF",
         "megaCoins": 95,
@@ -7624,7 +7638,7 @@ export const Model = [
         "stock": 25,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-hoodie-grey.jpg",
         "isFlashDeal": false,
         "megaCoins": 120,
         "variants": [
@@ -7669,7 +7683,7 @@ export const Model = [
         "stock": 30,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-sweatshirt-navy.jpg",
         "isFlashDeal": true,
         "flashDiscount": "36% OFF",
         "megaCoins": 80,
@@ -8308,7 +8322,7 @@ export const Model = [
         "stock": 50,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-chinos-grey.jpg",
         "isFlashDeal": false,
         "megaCoins": 65,
         "variants": [
@@ -8536,7 +8550,7 @@ export const Model = [
         "stock": 14,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-tuxedo-royal.jpg",
         "isFlashDeal": true,
         "flashDiscount": "38% OFF",
         "megaCoins": 260,
@@ -8627,7 +8641,7 @@ export const Model = [
         "stock": 15,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-tuxedo-royal.jpg",
         "isFlashDeal": true,
         "flashDiscount": "39% OFF",
         "megaCoins": 240,
@@ -8673,7 +8687,7 @@ export const Model = [
         "stock": 35,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-joggers-athletic.jpg",
         "isFlashDeal": false,
         "flashDiscount": "40% OFF",
         "megaCoins": 75,
@@ -8719,7 +8733,7 @@ export const Model = [
         "stock": 28,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-joggers-athletic.jpg",
         "isFlashDeal": true,
         "flashDiscount": "39% OFF",
         "megaCoins": 90,
@@ -8765,7 +8779,7 @@ export const Model = [
         "stock": 24,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1584865288642-42078afe6942?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-joggers-athletic.jpg",
         "isFlashDeal": false,
         "flashDiscount": "37% OFF",
         "megaCoins": 110,
@@ -8811,7 +8825,7 @@ export const Model = [
         "stock": 40,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-joggers-athletic.jpg",
         "isFlashDeal": true,
         "flashDiscount": "36% OFF",
         "megaCoins": 65,
@@ -8857,7 +8871,7 @@ export const Model = [
         "stock": 45,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-joggers-athletic.jpg",
         "isFlashDeal": false,
         "megaCoins": 50,
         "variants": [
@@ -9040,7 +9054,7 @@ export const Model = [
         "stock": 40,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "megaCoins": 75,
         "variants": [
@@ -9085,7 +9099,7 @@ export const Model = [
         "stock": 20,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "37% OFF",
         "megaCoins": 210,
@@ -9223,7 +9237,7 @@ export const Model = [
         "stock": 14,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "43% OFF",
         "megaCoins": 280,
@@ -9269,7 +9283,7 @@ export const Model = [
         "stock": 18,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "40% OFF",
         "megaCoins": 200,
@@ -9315,7 +9329,7 @@ export const Model = [
         "stock": 25,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1518049362265-d5b2a6467637?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "44% OFF",
         "megaCoins": 170,
@@ -9407,7 +9421,7 @@ export const Model = [
         "stock": 25,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "40% OFF",
         "megaCoins": 160,
@@ -9545,7 +9559,7 @@ export const Model = [
         "stock": 35,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-joggers-athletic.jpg",
         "isFlashDeal": true,
         "flashDiscount": "37% OFF",
         "megaCoins": 90,
@@ -9591,7 +9605,7 @@ export const Model = [
         "stock": 40,
         "maxPerOrder": 4,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-joggers-athletic.jpg",
         "isFlashDeal": false,
         "flashDiscount": "39% OFF",
         "megaCoins": 70,
@@ -9746,7 +9760,7 @@ export const Model = [
         "stock": 25,
         "maxPerOrder": 2,
         "countryoforigin": "Vietnam",
-        "src": "https://images.unsplash.com/photo-1543332164-6e82f355badc?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "36% OFF",
         "megaCoins": 90,
@@ -9782,7 +9796,7 @@ export const Model = [
         "stock": 20,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=500&auto=format&fit=crop&q=80",
+        "src": "/images/products/mens-kurta-mustard.jpg",
         "isFlashDeal": true,
         "flashDiscount": "44% OFF",
         "megaCoins": 70,
@@ -9926,7 +9940,7 @@ export const Model = [
         "stock": 28,
         "maxPerOrder": 3,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "46% OFF",
         "megaCoins": 35,
@@ -9998,7 +10012,7 @@ export const Model = [
         "stock": 30,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1607453998774-d533f65dac99?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1518049362265-d5b2a6467637?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": false,
         "flashDiscount": "43% OFF",
         "megaCoins": 40,
@@ -10034,7 +10048,7 @@ export const Model = [
         "stock": 20,
         "maxPerOrder": 2,
         "countryoforigin": "India",
-        "src": "https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?w=500&auto=format&fit=crop&q=80",
+        "src": "https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=500&auto=format&fit=crop&q=80",
         "isFlashDeal": true,
         "flashDiscount": "40% OFF",
         "megaCoins": 60,
